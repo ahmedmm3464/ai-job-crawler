@@ -755,8 +755,15 @@ def render_internships_tab(jobs: list[dict], filters: dict) -> None:
     }
     target_region = region_map.get(region_sel)
 
-    # 1) Curated trusted programs (Egypt + Abroad)
-    all_curated = config.EGYPT_INTERNSHIP_PROGRAMS + config.ABROAD_INTERNSHIP_PROGRAMS
+    # 1) Curated trusted programs (Egypt + Abroad) — reload config if Streamlit cached an older version
+    egypt_programs = getattr(config, "EGYPT_INTERNSHIP_PROGRAMS", None)
+    abroad_programs = getattr(config, "ABROAD_INTERNSHIP_PROGRAMS", None)
+    if egypt_programs is None or abroad_programs is None:
+        import importlib
+        importlib.reload(config)
+        egypt_programs = getattr(config, "EGYPT_INTERNSHIP_PROGRAMS", [])
+        abroad_programs = getattr(config, "ABROAD_INTERNSHIP_PROGRAMS", [])
+    all_curated = egypt_programs + abroad_programs
     curated_filtered = [
         p for p in all_curated
         if (target_region is None or p["region"] == target_region)
