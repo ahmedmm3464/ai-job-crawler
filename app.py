@@ -14,8 +14,10 @@ import config
 import crawler
 import matcher
 import analyzer
+import scholarships
 
 DATA_PATH = Path(__file__).parent / "output" / "jobs.json"
+SCHOLARSHIPS_PATH = Path(__file__).parent / "output" / "scholarships.json"
 
 st.set_page_config(
     page_title="AI / ML Job Radar",
@@ -526,6 +528,112 @@ def render_roadmap_tab(jobs: list[dict]) -> None:
             st.bar_chart(sk_df["pct"], height=200, color="#818cf8")
 
 
+def render_scholarships_tab() -> None:
+    st.subheader("🎓 MSc & PhD Scholarships — Computational Math · AI / ML · Computer Vision")
+    st.caption(
+        "Curated **Fully Funded** and **Partially Funded** programs from verified universities, "
+        "governments, and research labs worldwide."
+    )
+
+    if SCHOLARSHIPS_PATH.exists():
+        try:
+            payload = json.loads(SCHOLARSHIPS_PATH.read_text(encoding="utf-8"))
+            items = payload.get("scholarships", scholarships.CURATED_SCHOLARSHIPS)
+            portals = payload.get("portals", scholarships.DIRECT_SCHOLARSHIP_PORTALS)
+        except (json.JSONDecodeError, OSError):
+            items = scholarships.CURATED_SCHOLARSHIPS
+            portals = scholarships.DIRECT_SCHOLARSHIP_PORTALS
+    else:
+        items = scholarships.CURATED_SCHOLARSHIPS
+        portals = scholarships.DIRECT_SCHOLARSHIP_PORTALS
+
+    with st.expander("Live Funded PhD & MSc Portals (EURAXESS, FindAPhD, AcademicPositions, DAAD)"):
+        pcols = st.columns(2)
+        for idx, p in enumerate(portals):
+            with pcols[idx % 2]:
+                st.link_button(p["name"], p["url"], help=p["note"], use_container_width=True)
+
+    f1, f2, f3, f4 = st.columns(4)
+    with f1:
+        fund_sel = st.multiselect("Funding", ["Fully Funded", "Partially Funded"], default=[])
+    with f2:
+        deg_sel = st.multiselect("Degree", ["MSc", "PhD"], default=[])
+    with f3:
+        field_sel = st.multiselect(
+            "Field",
+            ["Computational Math", "AI / ML", "Computer Vision", "DL / NLP"],
+            default=[],
+        )
+    with f4:
+        q_sch = st.text_input("Search scholarship / country", placeholder="e.g. Germany, KAUST, ETH...")
+
+    filtered = items
+    if fund_sel:
+        filtered = [s for s in filtered if s.get("funding") in fund_sel]
+    if deg_sel:
+        filtered = [s for s in filtered if any(d in s.get("degree", "") for d in deg_sel)]
+    if field_sel:
+        filtered = [s for s in filtered if any(f in s.get("fields", "") for f in field_sel)]
+    if q_sch:
+        ql = q_sch.lower()
+        filtered = [
+            s for s in filtered
+            if ql in s.get("name", "").lower()
+            or ql in s.get("provider", "").lower()
+            or ql in s.get("country", "").lower()
+            or ql in s.get("fields", "").lower()
+        ]
+
+    fully_count = sum(1 for s in filtered if s.get("funding") == "Fully Funded")
+    part_count = sum(1 for s in filtered if s.get("funding") == "Partially Funded")
+    st.markdown(
+        f"""
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="kpi-label">Scholarships Shown</div><div class="kpi-value">{len(filtered)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Fully Funded</div><div class="kpi-value">{fully_count}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Partially Funded</div><div class="kpi-value">{part_count}</div></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    if not filtered:
+        st.info("No scholarships match those filters.")
+        return
+
+    for s in filtered:
+        is_full = s.get("funding") == "Fully Funded"
+        f_cls = "score-hi" if is_full else "score-mid"
+        deg_badges = _badges(s.get("degree", ""), "b-degree")
+        fld_badges = _badges(s.get("fields", ""), "b-domain")
+        st.markdown(
+            f"""
+            <div class="job-card">
+              <div class="job-header">
+                <div>
+                  <div class="job-company">{html.escape(s["provider"])} · {html.escape(s["country"])}</div>
+                  <div class="job-title">{html.escape(s["name"])}</div>
+                  <div class="job-meta">💰 {html.escape(s["coverage"])}</div>
+                  <div class="job-meta">🗓 Typical deadline: {html.escape(s["deadline"])}</div>
+                </div>
+                <div class="score-pill {f_cls}">{html.escape(s["funding"])}</div>
+              </div>
+              <div>{deg_badges}{fld_badges}</div>
+              <a class="apply-btn" href="{html.escape(s["url"])}" target="_blank" rel="noopener">Official Page &amp; Apply ↗</a>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    csv_bytes = pd.DataFrame(filtered).to_csv(index=False).encode("utf-8-sig")
+    st.download_button(
+        "Download scholarships (CSV)",
+        data=csv_bytes,
+        file_name="msc_phd_scholarships.csv",
+        mime="text/csv",
+    )
+
+
 def main() -> None:
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
     jobs, generated_at = load_jobs_data()
@@ -594,8 +702,8 @@ def main() -> None:
         st.info("No job data yet (`output/jobs.json`). Click **Run Live Crawl Now** in the sidebar.")
         return
 
-    tab_24h, tab_all, tab_roadmap, tab_cv = st.tabs([
-        "⚡ Last 24h (BS/MS)", "🔥 Browse Jobs", "📊 Skill Roadmap", "🎯 Match with My CV"
+    tab_24h, tab_all, tab_roadmap, tab_cv, tab_sch = st.tabs([
+        "⚡ Last 24h (BS/MS)", "🔥 Browse Jobs", "📊 Skill Roadmap", "🎯 Match with My CV", "🎓 Scholarships (MSc/PhD)"
     ])
     with tab_24h:
         render_last_24h_tab(jobs, filters)
@@ -605,6 +713,8 @@ def main() -> None:
         render_roadmap_tab(jobs)
     with tab_cv:
         render_cv_tab(jobs, filters)
+    with tab_sch:
+        render_scholarships_tab()
 
 
 if __name__ == "__main__":
