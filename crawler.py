@@ -42,6 +42,7 @@ class Job:
     source: str
     url: str
     updated_at: str = ""
+    description_snippet: str = ""
 
 
 def _clean_text(text: str | None) -> str:
@@ -123,6 +124,7 @@ def evaluate_job(
         source=source,
         url=url.strip(),
         updated_at=updated_at[:10] if updated_at else "",
+        description_snippet=description[:1200].strip(),
     )
 
 
@@ -270,7 +272,7 @@ def deduplicate(jobs: Iterable[Job]) -> list[Job]:
 def save_csv(jobs: list[Job], path: Path) -> None:
     fields = ["company", "title", "location", "domains", "levels", "source", "updated_at", "url"]
     with path.open("w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
+        writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         for job in jobs:
             writer.writerow(asdict(job))
