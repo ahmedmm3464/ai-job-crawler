@@ -111,6 +111,9 @@ CUSTOM_CSS = """
   .b-domain { background: rgba(56,189,248,0.16); color: #7dd3fc; border-color: rgba(56,189,248,0.35); }
   .b-level  { background: rgba(167,139,250,0.16); color: #c4b5fd; border-color: rgba(167,139,250,0.35); }
   .b-skill  { background: rgba(16,185,129,0.15); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+  .b-role   { background: rgba(251,146,60,0.16); color: #fdba74; border-color: rgba(251,146,60,0.38); }
+  .b-degree { background: rgba(244,114,182,0.16); color: #f9a8d4; border-color: rgba(244,114,182,0.38); }
+  .b-new24  { background: rgba(34,197,94,0.22); color: #4ade80; border-color: rgba(34,197,94,0.5); font-weight: 800; }
   .score-pill {
     padding: 5px 12px;
     border-radius: 999px;
@@ -137,12 +140,48 @@ CUSTOM_CSS = """
 """
 
 
+def _parse_job_dt(job: dict) -> datetime | None:
+    raw = str(job.get("updated_at_iso") or job.get("updated_at") or "").strip()
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        pass
+    for fmt in ("%Y-%m-%d", "%B %d, %Y", "%b %d, %Y"):
+        try:
+            return datetime.strptime(raw[:20].strip(), fmt).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
+def enrich_job(job: dict) -> dict:
+    """Ensure role_tags, degrees, and is_last_24h exist even on older jobs.json files."""
+    item = dict(job)
+    title = str(item.get("title", ""))
+    desc = str(item.get("description_snippet", ""))
+    if not item.get("role_tags"):
+        item["role_tags"] = ", ".join(crawler.detect_role_tags(title, desc))
+    if not item.get("degrees"):
+        item["degrees"] = ", ".join(crawler.detect_degrees(title, desc))
+    dt = _parse_job_dt(item)
+    if dt is not None:
+        age_hours = (datetime.now(timezone.utc) - dt).total_seconds() / 3600.0
+        item["is_last_24h"] = age_hours <= 30.0  # small timezone buffer around 24h
+    else:
+        item["is_last_24h"] = False
+    return item
+
+
 def load_jobs_data() -> tuple[list[dict], str]:
     if not DATA_PATH.exists():
         return [], ""
     try:
         payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-        return payload.get("jobs", []), payload.get("generated_at", "")
+        raw_jobs = payload.get("jobs", [])
+        return [enrich_job(j) for j in raw_jobs], payload.get("generated_at", "")
     except (json.JSONDecodeError, OSError):
         return [], ""
 
@@ -191,8 +230,11 @@ def render_job_card(job: dict, show_score: bool = False) -> None:
     source = html.escape(str(job.get("source", "")))
 
     domain_badges = _badges(job.get("domains", ""), "b-domain")
+    role_badges = _badges(job.get("role_tags", ""), "b-role")
+    degree_badges = _badges(job.get("degrees", ""), "b-degree")
     level_badges = _badges(job.get("levels", ""), "b-level")
     skill_badges = _badges(job.get("matched_skills", ""), "b-skill", limit=8) if show_score else ""
+    new_badge = '<span class="badge b-new24">NEW · 24h</span>' if job.get("is_last_24h") else ""
 
     score_html = ""
     if show_score:
@@ -207,13 +249,13 @@ def render_job_card(job: dict, show_score: bool = False) -> None:
         <div class="job-card">
           <div class="job-header">
             <div>
-              <div class="job-company">{company} · {source}</div>
+              <div class="job-company">{company} · {source} &nbsp;{new_badge}</div>
               <div class="job-title">{title}</div>
               <div class="job-meta">📍 {location} &nbsp;·&nbsp; 🕒 {updated}</div>
             </div>
             {score_html}
           </div>
-          <div>{domain_badges}{level_badges}</div>
+          <div>{role_badges}{degree_badges}{domain_badges}{level_badges}</div>
           {skills_row}
           <a class="apply-btn" href="{url}" target="_blank" rel="noopener">Open & Apply ↗</a>
         </div>
@@ -222,37 +264,68 @@ def render_job_card(job: dict, show_score: bool = False) -> None:
     )
 
 
-def render_browse_tab(jobs: list[dict], filters: dict) -> None:
-    df = pd.DataFrame(jobs)
-
-    if filters["search_q"]:
-        q = filters["search_q"].lower()
-        df = df[
-            df["title"].str.lower().str.contains(q, na=False)
-            | df["company"].str.lower().str.contains(q, na=False)
-            | df["domains"].str.lower().str.contains(q, na=False)
+def apply_filters(jobs: list[dict], filters: dict) -> list[dict]:
+    out = jobs
+    if filters.get("only_24h"):
+        out = [j for j in out if j.get("is_last_24h")]
+    if filters.get("only_bs_ms"):
+        out = [
+            j for j in out
+            if any(d in str(j.get("degrees", "")) for d in ("Bachelor's", "Master's"))
         ]
-    if filters["domains"]:
-        df = df[df["domains"].apply(lambda d: any(dom in str(d).split(", ") for dom in filters["domains"]))]
-    if filters["levels"]:
-        df = df[df["levels"].apply(lambda l: any(lv in str(l).split(", ") for lv in filters["levels"]))]
-    if filters["companies"]:
-        df = df[df["company"].isin(filters["companies"])]
-    if filters["location_q"]:
-        df = df[df["location"].str.lower().str.contains(filters["location_q"].lower(), na=False)]
+    if filters.get("role_tags"):
+        out = [
+            j for j in out
+            if any(t in str(j.get("role_tags", "")).split(", ") for t in filters["role_tags"])
+        ]
+    if filters.get("degrees"):
+        out = [
+            j for j in out
+            if any(d in str(j.get("degrees", "")).split(", ") for d in filters["degrees"])
+        ]
+    if filters.get("search_q"):
+        q = filters["search_q"].lower()
+        out = [
+            j for j in out
+            if q in str(j.get("title", "")).lower()
+            or q in str(j.get("company", "")).lower()
+            or q in str(j.get("domains", "")).lower()
+            or q in str(j.get("role_tags", "")).lower()
+        ]
+    if filters.get("domains"):
+        out = [
+            j for j in out
+            if any(dom in str(j.get("domains", "")).split(", ") for dom in filters["domains"])
+        ]
+    if filters.get("levels"):
+        out = [
+            j for j in out
+            if any(lv in str(j.get("levels", "")).split(", ") for lv in filters["levels"])
+        ]
+    if filters.get("companies"):
+        out = [j for j in out if j.get("company") in filters["companies"]]
+    if filters.get("location_q"):
+        loc_q = filters["location_q"].lower()
+        out = [j for j in out if loc_q in str(j.get("location", "")).lower()]
+    return out
+
+
+def render_browse_tab(jobs: list[dict], filters: dict) -> None:
+    filtered = apply_filters(jobs, filters)
+    df = pd.DataFrame(filtered)
+    if df.empty:
+        render_kpis(df)
+        st.info("No jobs match the current filters. Try turning off **Last 24h** or widening the tags.")
+        return
 
     df = df.sort_values(by=["updated_at", "company"], ascending=[False, True])
     render_kpis(df)
-
-    if df.empty:
-        st.info("No jobs match the current filters.")
-        return
 
     c1, c2 = st.columns([3, 1])
     with c1:
         view_mode = st.radio("View", ["Cards", "Table"], horizontal=True, label_visibility="collapsed")
     with c2:
-        display_cols = ["company", "title", "domains", "levels", "location", "updated_at", "url"]
+        display_cols = ["company", "title", "role_tags", "degrees", "domains", "levels", "location", "updated_at", "url"]
         st.download_button(
             "Download CSV",
             data=df[display_cols].to_csv(index=False).encode("utf-8-sig"),
@@ -273,6 +346,8 @@ def render_browse_tab(jobs: list[dict], filters: dict) -> None:
             column_config={
                 "company": st.column_config.TextColumn("Company", width="small"),
                 "title": st.column_config.TextColumn("Title", width="large"),
+                "role_tags": st.column_config.TextColumn("Role Tags", width="small"),
+                "degrees": st.column_config.TextColumn("Degree", width="small"),
                 "domains": st.column_config.TextColumn("Domains", width="small"),
                 "levels": st.column_config.TextColumn("Levels", width="medium"),
                 "location": st.column_config.TextColumn("Location", width="medium"),
@@ -280,6 +355,25 @@ def render_browse_tab(jobs: list[dict], filters: dict) -> None:
                 "url": st.column_config.LinkColumn("Apply", display_text="Open Job"),
             },
         )
+
+
+def render_last_24h_tab(jobs: list[dict], filters: dict) -> None:
+    st.subheader("⚡ Last 24 Hours — Bachelor's & Master's Only")
+    st.caption(
+        "Fresh AI/ML/DL/CV/NLP openings updated in the last 24 hours that mention **Bachelor's** or **Master's** "
+        "qualifications (tagged as **Research**, **Engineering**, **Data / Science**, **Intern**, or **New Grad**)."
+    )
+    strict_filters = dict(filters)
+    strict_filters["only_24h"] = True
+    strict_filters["only_bs_ms"] = True
+    fresh = apply_filters(jobs, strict_filters)
+    if not fresh:
+        st.info("No Bachelor's/Master's jobs posted in the last 24 hours match your current sidebar filters yet. Check **🔥 Browse Jobs** or click **Run Live Crawl Now**.")
+        return
+
+    st.success(f"**{len(fresh)}** fresh Bachelor's/Master's jobs in the last 24 hours!")
+    for job in sorted(fresh, key=lambda j: (j.get("updated_at", ""), j.get("company", "")), reverse=True)[:50]:
+        render_job_card(job, show_score=False)
 
 
 def render_cv_tab(jobs: list[dict], filters: dict) -> None:
@@ -452,6 +546,15 @@ def main() -> None:
 
     with st.sidebar:
         st.header("Filters")
+        only_24h = st.toggle("⚡ Last 24 Hours only", value=False)
+        only_bs_ms = st.toggle("🎓 Bachelor's & Master's only", value=False)
+        role_tags = st.multiselect(
+            "Role Tags",
+            list(config.ROLE_TAG_KEYWORDS.keys()),
+            default=[],
+            help="Filter by Research, Engineering, Data / Science, Intern, New Grad",
+        )
+        degrees = st.multiselect("Degree", ["Bachelor's", "Master's"], default=[])
         search_q = st.text_input("Search", placeholder="PyTorch, LLM, vision, intern...")
         selected_domains = st.multiselect("Domain", sorted(config.DOMAIN_KEYWORDS.keys()), default=[])
         selected_levels = st.multiselect(
@@ -462,7 +565,7 @@ def main() -> None:
         location_q = st.text_input("Location contains", placeholder="Remote, London, New York...")
 
         st.divider()
-        st.caption(f"Auto-updates every **6 hours** via GitHub Actions.")
+        st.caption("Auto-updates every **6 hours** via GitHub Actions.")
         if st.button("Run Live Crawl Now", use_container_width=True):
             with st.spinner("Crawling Greenhouse, Ashby, Lever, and Amazon Jobs..."):
                 crawler.main()
@@ -470,6 +573,10 @@ def main() -> None:
             st.rerun()
 
     filters = {
+        "only_24h": only_24h,
+        "only_bs_ms": only_bs_ms,
+        "role_tags": role_tags,
+        "degrees": degrees,
         "search_q": search_q,
         "domains": selected_domains,
         "levels": selected_levels,
@@ -487,7 +594,11 @@ def main() -> None:
         st.info("No job data yet (`output/jobs.json`). Click **Run Live Crawl Now** in the sidebar.")
         return
 
-    tab_all, tab_roadmap, tab_cv = st.tabs(["🔥 Browse Jobs", "📊 Skill Roadmap", "🎯 Match with My CV"])
+    tab_24h, tab_all, tab_roadmap, tab_cv = st.tabs([
+        "⚡ Last 24h (BS/MS)", "🔥 Browse Jobs", "📊 Skill Roadmap", "🎯 Match with My CV"
+    ])
+    with tab_24h:
+        render_last_24h_tab(jobs, filters)
     with tab_all:
         render_browse_tab(jobs, filters)
     with tab_roadmap:
