@@ -60,6 +60,45 @@ EXCLUDE_TITLE_KEYWORDS = [
     "l5", "l6", "l7", "e5", "e6", "e7", "ic5", "ic6", "sde iii", "sde 3",
 ]
 
+# Role track tags (Research vs Engineering vs Data vs Intern vs New Grad)
+ROLE_TAG_KEYWORDS = {
+    "Research": [
+        "research", "scientist", "researcher", "applied scientist",
+        "research scientist", "fellowship", "r&d", "ml scientist",
+    ],
+    "Engineering": [
+        "engineer", "engineering", "developer", "sde", "swe",
+        "mlops", "infrastructure", "platform", "systems", "backend",
+    ],
+    "Data / Science": [
+        "data scientist", "data science", "analyst", "analytics",
+        "forecasting", "statistician", "decision scientist",
+    ],
+    "Intern": [
+        "intern", "internship", "co-op", "coop",
+    ],
+    "New Grad": [
+        "new grad", "university grad", "early career", "entry level",
+        "entry-level", "junior", "graduate program", "campus",
+    ],
+}
+
+# Degree detection keywords (Bachelor's / Master's)
+DEGREE_KEYWORDS = {
+    "Bachelor's": [
+        "bachelor", "bachelor's", "b.s.", "b.sc", "bsc", " bs ",
+        "bs/ms", "b.s./m.s.", "undergrad", "undergraduate",
+        "new grad", "university grad", "early career", "entry level",
+        "entry-level", "sde i", "sde 1", "level 1",
+    ],
+    "Master's": [
+        "master's", "masters", "m.s.", "m.sc", "msc", " ms ",
+        "bs/ms", "b.s./m.s.", "ms/phd", "m.s./ph.d.",
+        "graduate student", "master degree", "ms degree",
+        "applied scientist intern", "research intern", "ml intern",
+    ],
+}
+
 # Public Greenhouse boards (FAANG+ & top AI companies)
 GREENHOUSE_BOARDS = {
     "Databricks": "databricks",
