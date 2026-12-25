@@ -705,6 +705,134 @@ def render_scholarships_tab() -> None:
     )
 
 
+def _classify_region(location: str) -> str:
+    loc_l = location.lower()
+    if any(k in loc_l for k in ("egypt", "cairo", "alexandria", "giza", "smart village", "new cairo")):
+        return "Egypt"
+    if any(k in loc_l for k in ("remote", "anywhere", "worldwide", "distributed")):
+        return "Remote"
+    return "Abroad"
+
+
+def render_internships_tab(jobs: list[dict], filters: dict) -> None:
+    st.subheader("🌍 Internships — Inside Egypt & Abroad (AI · Data Science · CV)")
+    st.caption(
+        "Combines **live crawled internships** from our 80+ trusted companies with "
+        "**curated direct portals** inside Egypt and worldwide."
+    )
+
+    f1, f2 = st.columns([2, 2])
+    with f1:
+        region_sel = st.radio(
+            "Location",
+            ["All", "🇪🇬 Inside Egypt", "🌍 Abroad", "🌐 Remote"],
+            horizontal=True,
+        )
+    with f2:
+        field_sel = st.multiselect(
+            "Track",
+            ["AI / ML", "Data Science", "Computer Vision"],
+            default=[],
+        )
+
+    def _matches_field(text: str) -> bool:
+        if not field_sel:
+            return True
+        t = text.lower()
+        for f in field_sel:
+            if f == "AI / ML" and any(k in t for k in ("ai", "ml", "machine learning", "deep learning", "dl", "nlp", "llm")):
+                return True
+            if f == "Data Science" and any(k in t for k in ("data scien", "analytics", "data / science", "forecast")):
+                return True
+            if f == "Computer Vision" and any(k in t for k in ("cv", "computer vision", "vision", "perception", "image")):
+                return True
+        return False
+
+    region_map = {
+        "🇪🇬 Inside Egypt": "Egypt",
+        "🌍 Abroad": "Abroad",
+        "🌐 Remote": "Remote",
+    }
+    target_region = region_map.get(region_sel)
+
+    # 1) Curated trusted programs (Egypt + Abroad)
+    all_curated = config.EGYPT_INTERNSHIP_PROGRAMS + config.ABROAD_INTERNSHIP_PROGRAMS
+    curated_filtered = [
+        p for p in all_curated
+        if (target_region is None or p["region"] == target_region)
+        and _matches_field(p["fields"] + " " + p["note"])
+    ]
+
+    # 2) Live crawled internships from jobs.json
+    live_interns = []
+    for j in jobs:
+        title_l = str(j.get("title", "")).lower()
+        role_l = str(j.get("role_tags", "")).lower()
+        is_intern = "intern" in role_l or "intern" in title_l or "co-op" in title_l or "trainee" in title_l
+        if not is_intern:
+            continue
+        reg = _classify_region(str(j.get("location", "")))
+        if target_region and reg != target_region:
+            continue
+        if not _matches_field(f"{j.get('title','')} {j.get('domains','')} {j.get('role_tags','')}"):
+            continue
+        jc = dict(j)
+        jc["_region"] = reg
+        live_interns.append(jc)
+
+    live_interns = sort_jobs(live_interns, filters.get("sort_by", "Newest → Oldest"))
+
+    st.markdown(
+        f"""
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="kpi-label">Live Crawled Interns</div><div class="kpi-value">{len(live_interns)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Curated Programs</div><div class="kpi-value">{len(curated_filtered)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Egypt Portals</div><div class="kpi-value">{sum(1 for p in curated_filtered if p['region']=='Egypt')}</div></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("### 🏢 Trusted Companies & Portals (Direct Links)")
+    if curated_filtered:
+        for p in curated_filtered:
+            r_badge = (
+                '<span class="badge b-new24">🇪🇬 EGYPT</span>'
+                if p["region"] == "Egypt"
+                else ('<span class="badge b-skill">🌐 REMOTE</span>' if p["region"] == "Remote" else '<span class="badge b-role">🌍 ABROAD</span>')
+            )
+            f_badges = _badges(p["fields"], "b-domain")
+            st.markdown(
+                f"""
+                <div class="job-card">
+                  <div class="job-header">
+                    <div>
+                      <div class="job-company">{html.escape(p["location"])} &nbsp;{r_badge}</div>
+                      <div class="job-title">{html.escape(p["company"])}</div>
+                      <div class="job-meta">{html.escape(p["note"])}</div>
+                    </div>
+                  </div>
+                  <div>{f_badges}</div>
+                  <a class="apply-btn" href="{html.escape(p["url"])}" target="_blank" rel="noopener">View Internships ↗</a>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+    else:
+        st.info("No curated portals match this filter.")
+
+    st.divider()
+    st.markdown("### ⚡ Live Crawled Internship Openings")
+    if live_interns:
+        for job in live_interns[:40]:
+            render_job_card(job, show_score=False)
+    else:
+        st.info(
+            "No live crawled internships matched the selected region/track right now. "
+            "Check the **Trusted Companies & Portals** above (especially Valeo, Microsoft Egypt, WUZZUF & LinkedIn for Egypt!)."
+        )
+
+
 def main() -> None:
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
     jobs, generated_at = load_jobs_data()
@@ -779,11 +907,18 @@ def main() -> None:
         st.info("No job data yet (`output/jobs.json`). Click **Run Live Crawl Now** in the sidebar.")
         return
 
-    tab_24h, tab_all, tab_roadmap, tab_cv, tab_sch = st.tabs([
-        "⚡ Last 24h (BS/MS)", "🔥 Browse Jobs", "📊 Skill Roadmap", "🎯 Match with My CV", "🎓 Scholarships (MSc/PhD)"
+    tab_24h, tab_intern, tab_all, tab_roadmap, tab_cv, tab_sch = st.tabs([
+        "⚡ Last 24h (BS/MS)",
+        "🌍 Internships (Egypt & Abroad)",
+        "🔥 Browse Jobs",
+        "📊 Skill Roadmap",
+        "🎯 Match with My CV",
+        "🎓 Scholarships (MSc/PhD)",
     ])
     with tab_24h:
         render_last_24h_tab(jobs, filters)
+    with tab_intern:
+        render_internships_tab(jobs, filters)
     with tab_all:
         render_browse_tab(jobs, filters)
     with tab_roadmap:
