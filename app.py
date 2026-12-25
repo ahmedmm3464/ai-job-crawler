@@ -312,15 +312,32 @@ def apply_filters(jobs: list[dict], filters: dict) -> list[dict]:
     return out
 
 
+def sort_jobs(jobs: list[dict], sort_by: str) -> list[dict]:
+    """Sort jobs by date (newest/oldest), company, or title."""
+    def _ts(job: dict) -> float:
+        dt = _parse_job_dt(job)
+        return dt.timestamp() if dt is not None else 0.0
+
+    if sort_by == "Newest → Oldest":
+        return sorted(jobs, key=lambda j: (_ts(j), str(j.get("updated_at", "")), str(j.get("company", "")).lower()), reverse=True)
+    if sort_by == "Oldest → Newest":
+        return sorted(jobs, key=lambda j: (_ts(j) if _ts(j) > 0 else float("inf"), str(j.get("updated_at", "9999")), str(j.get("company", "")).lower()))
+    if sort_by == "Company (A–Z)":
+        return sorted(jobs, key=lambda j: (str(j.get("company", "")).lower(), str(j.get("title", "")).lower()))
+    if sort_by == "Title (A–Z)":
+        return sorted(jobs, key=lambda j: (str(j.get("title", "")).lower(), str(j.get("company", "")).lower()))
+    return jobs
+
+
 def render_browse_tab(jobs: list[dict], filters: dict) -> None:
     filtered = apply_filters(jobs, filters)
+    filtered = sort_jobs(filtered, filters.get("sort_by", "Newest → Oldest"))
     df = pd.DataFrame(filtered)
     if df.empty:
         render_kpis(df)
         st.info("No jobs match the current filters. Try turning off **Last 24h** or widening the tags.")
         return
 
-    df = df.sort_values(by=["updated_at", "company"], ascending=[False, True])
     render_kpis(df)
 
     c1, c2 = st.columns([3, 1])
@@ -368,13 +385,13 @@ def render_last_24h_tab(jobs: list[dict], filters: dict) -> None:
     strict_filters = dict(filters)
     strict_filters["only_24h"] = True
     strict_filters["only_bs_ms"] = True
-    fresh = apply_filters(jobs, strict_filters)
+    fresh = sort_jobs(apply_filters(jobs, strict_filters), filters.get("sort_by", "Newest → Oldest"))
     if not fresh:
         st.info("No Bachelor's/Master's jobs posted in the last 24 hours match your current sidebar filters yet. Check **🔥 Browse Jobs** or click **Run Live Crawl Now**.")
         return
 
     st.success(f"**{len(fresh)}** fresh Bachelor's/Master's jobs in the last 24 hours!")
-    for job in sorted(fresh, key=lambda j: (j.get("updated_at", ""), j.get("company", "")), reverse=True)[:50]:
+    for job in fresh[:50]:
         render_job_card(job, show_score=False)
 
 
@@ -459,12 +476,66 @@ def render_cv_tab(jobs: list[dict], filters: dict) -> None:
 
 
 def render_roadmap_tab(jobs: list[dict]) -> None:
-    st.subheader("Categorized Jobs & Shared Skills to Learn")
+    st.subheader("Hiring Analytics, Demand Share & Skill Roadmap")
     st.caption(
-        "Jobs are grouped by **Domain** or **Level**, extracting the most common required skills in each group. "
-        "Upload your CV in the **Match with My CV** tab to see your skill gaps highlighted here!"
+        "Real **hiring share %** calculated from live open roles (not estimated acceptance rates), "
+        "plus the most common skills to learn in each category. Upload your CV to highlight skill gaps!"
     )
 
+    stats = analyzer.compute_hiring_analytics(jobs)
+    st.markdown(
+        f"""
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="kpi-label">Total Open Roles</div><div class="kpi-value">{stats["total"]}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Updated Last 24h</div><div class="kpi-value">{stats["new_24h"]}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Active Companies</div><div class="kpi-value">{len(stats["by_company"])}+</div></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("### Hiring Share by Domain & Role Track")
+    a1, a2 = st.columns(2)
+    with a1:
+        if stats["by_domain"]:
+            d_df = pd.DataFrame(stats["by_domain"])
+            st.dataframe(
+                d_df,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "Hiring Share %": st.column_config.ProgressColumn(
+                        "Hiring Share %", format="%.1f%%", min_value=0, max_value=100
+                    )
+                },
+            )
+    with a2:
+        if stats["by_role"]:
+            r_df = pd.DataFrame(stats["by_role"])
+            st.dataframe(
+                r_df,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "Hiring Share %": st.column_config.ProgressColumn(
+                        "Hiring Share %", format="%.1f%%", min_value=0, max_value=100
+                    )
+                },
+            )
+
+    a3, a4 = st.columns(2)
+    with a3:
+        st.markdown("### Top Hiring Companies")
+        if stats["by_company"]:
+            c_df = pd.DataFrame(stats["by_company"]).set_index("Company")
+            st.bar_chart(c_df["Open Roles"], height=260, color="#34d399")
+    with a4:
+        st.markdown("### Jobs Updated Timeline (Newest Days)")
+        if stats["by_date"]:
+            t_df = pd.DataFrame(stats["by_date"]).set_index("Date")
+            st.bar_chart(t_df["Jobs Updated"], height=260, color="#fb923c")
+
+    st.divider()
     group_choice = st.radio(
         "Group jobs by",
         ["Domain (AIML, ML, DL, CV, NLP)", "Level (Junior, Mid-Level, Master's)"],
@@ -653,7 +724,12 @@ def main() -> None:
     )
 
     with st.sidebar:
-        st.header("Filters")
+        st.header("Filters & Sort")
+        sort_by = st.selectbox(
+            "Sort jobs by",
+            ["Newest → Oldest", "Oldest → Newest", "Company (A–Z)", "Title (A–Z)"],
+            index=0,
+        )
         only_24h = st.toggle("⚡ Last 24 Hours only", value=False)
         only_bs_ms = st.toggle("🎓 Bachelor's & Master's only", value=False)
         role_tags = st.multiselect(
@@ -681,6 +757,7 @@ def main() -> None:
             st.rerun()
 
     filters = {
+        "sort_by": sort_by,
         "only_24h": only_24h,
         "only_bs_ms": only_bs_ms,
         "role_tags": role_tags,
