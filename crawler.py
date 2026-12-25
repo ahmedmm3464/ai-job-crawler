@@ -18,6 +18,7 @@ import csv
 import html
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -175,86 +176,119 @@ def _get_json(url: str) -> dict | list | None:
         return None
 
 
+def _fetch_greenhouse_one(company: str, slug: str) -> list[Job]:
+    url = f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true"
+    print(f"[Greenhouse] {company}...")
+    data = _get_json(url)
+    if not isinstance(data, dict):
+        return []
+    found: list[Job] = []
+    for item in data.get("jobs", []):
+        loc = (item.get("location") or {}).get("name", "")
+        desc = _clean_text(item.get("content"))
+        job = evaluate_job(
+            company=company,
+            title=item.get("title", ""),
+            location=loc,
+            url=item.get("absolute_url", ""),
+            source="Greenhouse",
+            description=desc,
+            updated_at=item.get("updated_at", ""),
+        )
+        if job:
+            found.append(job)
+    return found
+
+
 def fetch_greenhouse() -> list[Job]:
     jobs: list[Job] = []
-    for company, slug in config.GREENHOUSE_BOARDS.items():
-        url = f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true"
-        print(f"[Greenhouse] {company}...")
-        data = _get_json(url)
-        if not isinstance(data, dict):
-            continue
-        for item in data.get("jobs", []):
-            loc = (item.get("location") or {}).get("name", "")
-            desc = _clean_text(item.get("content"))
-            job = evaluate_job(
-                company=company,
-                title=item.get("title", ""),
-                location=loc,
-                url=item.get("absolute_url", ""),
-                source="Greenhouse",
-                description=desc,
-                updated_at=item.get("updated_at", ""),
-            )
-            if job:
-                jobs.append(job)
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futures = [
+            ex.submit(_fetch_greenhouse_one, company, slug)
+            for company, slug in config.GREENHOUSE_BOARDS.items()
+        ]
+        for fut in as_completed(futures):
+            jobs.extend(fut.result())
     return jobs
+
+
+def _fetch_ashby_one(company: str, slug: str) -> list[Job]:
+    url = f"https://api.ashbyhq.com/posting-api/job-board/{slug}"
+    print(f"[Ashby]      {company}...")
+    data = _get_json(url)
+    if not isinstance(data, dict):
+        return []
+    found: list[Job] = []
+    for item in data.get("jobs", []):
+        loc = item.get("location", "")
+        desc = _clean_text(item.get("descriptionPlain") or item.get("descriptionHtml"))
+        job = evaluate_job(
+            company=company,
+            title=item.get("title", ""),
+            location=loc,
+            url=item.get("jobUrl", ""),
+            source="Ashby",
+            description=desc,
+            updated_at=item.get("publishedAt", ""),
+        )
+        if job:
+            found.append(job)
+    return found
 
 
 def fetch_ashby() -> list[Job]:
     jobs: list[Job] = []
-    for company, slug in config.ASHBY_BOARDS.items():
-        url = f"https://api.ashbyhq.com/posting-api/job-board/{slug}"
-        print(f"[Ashby]      {company}...")
-        data = _get_json(url)
-        if not isinstance(data, dict):
-            continue
-        for item in data.get("jobs", []):
-            loc = item.get("location", "")
-            desc = _clean_text(item.get("descriptionPlain") or item.get("descriptionHtml"))
-            job = evaluate_job(
-                company=company,
-                title=item.get("title", ""),
-                location=loc,
-                url=item.get("jobUrl", ""),
-                source="Ashby",
-                description=desc,
-                updated_at=item.get("publishedAt", ""),
-            )
-            if job:
-                jobs.append(job)
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futures = [
+            ex.submit(_fetch_ashby_one, company, slug)
+            for company, slug in config.ASHBY_BOARDS.items()
+        ]
+        for fut in as_completed(futures):
+            jobs.extend(fut.result())
     return jobs
+
+
+def _fetch_lever_one(company: str, slug: str) -> list[Job]:
+    url = f"https://api.lever.co/v0/postings/{slug}?mode=json"
+    print(f"[Lever]      {company}...")
+    data = _get_json(url)
+    if not isinstance(data, list):
+        return []
+    found: list[Job] = []
+    for item in data:
+        cats = item.get("categories") or {}
+        loc = cats.get("location", "")
+        desc = _clean_text(item.get("descriptionPlain") or item.get("description"))
+        created = ""
+        if item.get("createdAt"):
+            try:
+                dt = datetime.fromtimestamp(item["createdAt"] / 1000, tz=timezone.utc)
+                created = dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            except (ValueError, TypeError):
+                created = ""
+        job = evaluate_job(
+            company=company,
+            title=item.get("text", ""),
+            location=loc,
+            url=item.get("hostedUrl", ""),
+            source="Lever",
+            description=desc,
+            updated_at=created,
+        )
+        if job:
+            found.append(job)
+    return found
 
 
 def fetch_lever() -> list[Job]:
     jobs: list[Job] = []
-    for company, slug in config.LEVER_BOARDS.items():
-        url = f"https://api.lever.co/v0/postings/{slug}?mode=json"
-        print(f"[Lever]      {company}...")
-        data = _get_json(url)
-        if not isinstance(data, list):
-            continue
-        for item in data:
-            cats = item.get("categories") or {}
-            loc = cats.get("location", "")
-            desc = _clean_text(item.get("descriptionPlain") or item.get("description"))
-            created = ""
-            if item.get("createdAt"):
-                try:
-                    dt = datetime.fromtimestamp(item["createdAt"] / 1000, tz=timezone.utc)
-                    created = dt.strftime("%Y-%m-%d")
-                except (ValueError, TypeError):
-                    created = ""
-            job = evaluate_job(
-                company=company,
-                title=item.get("text", ""),
-                location=loc,
-                url=item.get("hostedUrl", ""),
-                source="Lever",
-                description=desc,
-                updated_at=created,
-            )
-            if job:
-                jobs.append(job)
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        futures = [
+            ex.submit(_fetch_lever_one, company, slug)
+            for company, slug in config.LEVER_BOARDS.items()
+        ]
+        for fut in as_completed(futures):
+            jobs.extend(fut.result())
     return jobs
 
 
