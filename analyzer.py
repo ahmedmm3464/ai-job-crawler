@@ -95,3 +95,69 @@ def overall_top_skills(jobs: list[dict], limit: int = 20) -> list[dict]:
         {"skill": sk, "count": cnt, "pct": round((cnt / total) * 100, 1)}
         for sk, cnt in counter.most_common(limit)
     ]
+
+
+def compute_hiring_analytics(jobs: list[dict]) -> dict:
+    """Compute real hiring demand & share analytics from crawled jobs."""
+    total = len(jobs)
+    if total == 0:
+        return {
+            "total": 0,
+            "by_domain": [],
+            "by_role": [],
+            "by_level": [],
+            "by_company": [],
+            "by_date": [],
+            "new_24h": 0,
+        }
+
+    domain_c: Counter[str] = Counter()
+    role_c: Counter[str] = Counter()
+    level_c: Counter[str] = Counter()
+    company_c: Counter[str] = Counter()
+    date_c: Counter[str] = Counter()
+    new_24h = 0
+
+    for job in jobs:
+        if job.get("is_last_24h"):
+            new_24h += 1
+        comp = str(job.get("company", "")).strip()
+        if comp:
+            company_c[comp] += 1
+        d_str = str(job.get("updated_at", "")).strip()
+        if len(d_str) == 10 and d_str[4] == "-":
+            date_c[d_str] += 1
+        for d in str(job.get("domains", "")).split(","):
+            d = d.strip()
+            if d:
+                domain_c[d] += 1
+        for r in str(job.get("role_tags", "")).split(","):
+            r = r.strip()
+            if r:
+                role_c[r] += 1
+        for lv in str(job.get("levels", "")).split(","):
+            lv = lv.strip()
+            if lv:
+                level_c[lv] += 1
+
+    def _to_rows(counter: Counter[str], label: str, limit: int | None = None) -> list[dict]:
+        items = counter.most_common(limit) if limit else counter.most_common()
+        return [
+            {label: k, "Open Roles": v, "Hiring Share %": round((v / total) * 100, 1)}
+            for k, v in items
+        ]
+
+    date_rows = [
+        {"Date": d, "Jobs Updated": c}
+        for d, c in sorted(date_c.items())[-21:]
+    ]
+
+    return {
+        "total": total,
+        "new_24h": new_24h,
+        "by_domain": _to_rows(domain_c, "Domain"),
+        "by_role": _to_rows(role_c, "Role Track"),
+        "by_level": _to_rows(level_c, "Level"),
+        "by_company": _to_rows(company_c, "Company", limit=15),
+        "by_date": date_rows,
+    }
