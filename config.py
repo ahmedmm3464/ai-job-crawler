@@ -99,14 +99,27 @@ DEGREE_KEYWORDS = {
     ],
 }
 
-# Public Greenhouse boards (FAANG+ & top AI companies)
+# Public Greenhouse boards (FAANG+ & trusted tech / AI companies)
 GREENHOUSE_BOARDS = {
+    # AI Labs & ML Infrastructure
+    "Anthropic": "anthropic",
     "Databricks": "databricks",
+    "Scale AI": "scaleai",
+    "Cohere": "cohere",
+    "Together AI": "togetherai",
+    "Fireworks AI": "fireworksai",
+    "Weights & Biases": "wandb",
+    "Glean": "gleanwork",
+    "Anyscale": "anyscale",
+    "Labelbox": "labelbox",
+    "Snorkel AI": "snorkelai",
+    "Modular": "modular",
+    "Stability AI": "stabilityai",
+    "Character.AI": "character",
+    "Pinecone": "pinecone",
+    # Trusted Big Tech & Unicorns
     "Stripe": "stripe",
     "Airbnb": "airbnb",
-    "Scale AI": "scaleai",
-    "Anthropic": "anthropic",
-    "Cohere": "cohere",
     "Figma": "figma",
     "Discord": "discord",
     "DoorDash": "doordash",
@@ -119,9 +132,32 @@ GREENHOUSE_BOARDS = {
     "Cloudflare": "cloudflare",
     "Duolingo": "duolingo",
     "Grammarly": "grammarly",
+    "Datadog": "datadog",
+    "Elastic": "elastic",
+    "GitLab": "gitlab",
+    "MongoDB": "mongodb",
+    "Twilio": "twilio",
+    "Okta": "okta",
+    "Zscaler": "zscaler",
+    "Samsara": "samsara",
+    "Instacart": "instacart",
+    "Block": "block",
+    "Brex": "brex",
+    "Chime": "chime",
+    "Affirm": "affirm",
+    "Asana": "asana",
+    "Airtable": "airtable",
+    "Canonical": "canonical",
+    "Mozilla": "mozilla",
+    "SpaceX": "spacex",
+    "Anduril": "andurilindustries",
+    "Nuro": "nuro",
+    "Applied Intuition": "appliedintuition",
+    "Shield AI": "shieldai",
+    "Rivian": "rivian",
 }
 
-# Public Ashby boards (Popular AI / FAANG+ companies)
+# Public Ashby boards (Top AI labs & high-trust tech startups)
 ASHBY_BOARDS = {
     "OpenAI": "openai",
     "Perplexity": "perplexity",
@@ -131,12 +167,31 @@ ASHBY_BOARDS = {
     "Notion": "notion",
     "Linear": "linear",
     "Ramp": "ramp",
+    "ElevenLabs": "elevenlabs",
+    "LangChain": "langchain",
+    "Replit": "replit",
+    "Modal": "modal",
+    "Vercel": "vercel",
+    "Sierra": "sierra",
+    "Writer": "writer",
+    "Synthesia": "synthesia",
+    "Baseten": "baseten",
+    "Poolside": "poolside",
+    "Mistral": "mistral",
+    "Deepgram": "deepgram",
+    "AssemblyAI": "assemblyai",
+    "Cognition": "cognition",
 }
 
-# Public Lever boards
+# Public Lever boards (Trusted engineering & robotics companies)
 LEVER_BOARDS = {
     "Palantir": "palantir",
     "Spotify": "spotify",
+    "Zoox": "zoox",
+    "Plaid": "plaid",
+    "Wealthsimple": "wealthsimple",
+    "Shield AI": "shieldai",
+    "Nominal": "nominal",
 }
 
 # Direct search links for JS-heavy FAANG / MAANG portals (no public JSON API)
