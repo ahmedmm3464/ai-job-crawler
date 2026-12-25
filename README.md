@@ -5,6 +5,7 @@ Collects **AI/ML, ML, DL, CV, and NLP** roles for **Junior, Mid-Level, and Maste
 ## Features
 - **Zero-dependency crawler** (`crawler.py`) using Python's standard library only.
 - **Interactive Streamlit dashboard** (`app.py`) with filters by domain, level, company, location, and keyword + CSV download + live crawl button.
+- **CV Job Matcher** (`matcher.py`) — upload your CV (`PDF`, `DOCX`, or `TXT`) or paste text to get personalized job recommendations ranked by match % (100% local, no API key required).
 - **Automatic updates every 6 hours** via GitHub Actions (`.github/workflows/update_jobs.yml`).
 
 ## Sources Crawled
