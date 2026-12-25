@@ -13,6 +13,7 @@ import streamlit as st
 import config
 import crawler
 import matcher
+import analyzer
 
 DATA_PATH = Path(__file__).parent / "output" / "jobs.json"
 
@@ -310,6 +311,7 @@ def render_cv_tab(jobs: list[dict], filters: dict) -> None:
         return
 
     profile = matcher.parse_cv(cv_text)
+    st.session_state["cv_skills"] = set(profile.skills)
 
     st.markdown(
         f"""
@@ -358,6 +360,76 @@ def render_cv_tab(jobs: list[dict], filters: dict) -> None:
 
     for rec in recs[:40]:
         render_job_card(rec, show_score=True)
+
+
+def render_roadmap_tab(jobs: list[dict]) -> None:
+    st.subheader("Categorized Jobs & Shared Skills to Learn")
+    st.caption(
+        "Jobs are grouped by **Domain** or **Level**, extracting the most common required skills in each group. "
+        "Upload your CV in the **Match with My CV** tab to see your skill gaps highlighted here!"
+    )
+
+    group_choice = st.radio(
+        "Group jobs by",
+        ["Domain (AIML, ML, DL, CV, NLP)", "Level (Junior, Mid-Level, Master's)"],
+        horizontal=True,
+    )
+    group_by = "domain" if group_choice.startswith("Domain") else "level"
+    user_skills: set[str] = st.session_state.get("cv_skills", set())
+
+    # Overall top skills chart
+    st.markdown("### Top Skills Across All Jobs")
+    overall = analyzer.overall_top_skills(jobs, limit=15)
+    if overall:
+        ov_df = pd.DataFrame(overall).set_index("skill")
+        st.bar_chart(ov_df["pct"], height=260, color="#38bdf8")
+
+    st.divider()
+    grouped = analyzer.analyze_jobs_by_category(jobs, group_by=group_by)
+
+    for cat_name, info in grouped.items():
+        with st.expander(f"**{cat_name}** — {info['count']} jobs", expanded=True):
+            top_comps = ", ".join(f"{c} ({n})" for c, n in info["top_companies"])
+            st.markdown(f"**Top Hiring Companies:** {top_comps}")
+
+            skills = info["top_skills"]
+            if not skills:
+                st.caption("No specific technical skills detected in this category yet.")
+                continue
+
+            if user_skills:
+                have = [s for s in skills if s["skill"] in user_skills]
+                missing = [s for s in skills if s["skill"] not in user_skills]
+                c_left, c_right = st.columns(2)
+                with c_left:
+                    st.markdown("**✅ Skills you already have**")
+                    if have:
+                        badges = "".join(
+                            f'<span class="badge b-skill">{html.escape(s["skill"])} ({s["pct"]}%)</span>'
+                            for s in have
+                        )
+                        st.markdown(badges, unsafe_allow_html=True)
+                    else:
+                        st.caption("None of the top skills matched your CV yet.")
+                with c_right:
+                    st.markdown("**🎯 Top skills to learn next**")
+                    if missing:
+                        badges = "".join(
+                            f'<span class="badge b-level">{html.escape(s["skill"])} ({s["pct"]}%)</span>'
+                            for s in missing
+                        )
+                        st.markdown(badges, unsafe_allow_html=True)
+                    else:
+                        st.caption("You cover all top skills in this category!")
+            else:
+                badges = "".join(
+                    f'<span class="badge b-domain">{html.escape(s["skill"])} ({s["pct"]}%)</span>'
+                    for s in skills
+                )
+                st.markdown(f"**Most Common Skills to Learn:**<br>{badges}", unsafe_allow_html=True)
+
+            sk_df = pd.DataFrame(skills[:12]).set_index("skill")
+            st.bar_chart(sk_df["pct"], height=200, color="#818cf8")
 
 
 def main() -> None:
@@ -415,9 +487,11 @@ def main() -> None:
         st.info("No job data yet (`output/jobs.json`). Click **Run Live Crawl Now** in the sidebar.")
         return
 
-    tab_all, tab_cv = st.tabs(["🔥 Browse Jobs", "🎯 Match with My CV"])
+    tab_all, tab_roadmap, tab_cv = st.tabs(["🔥 Browse Jobs", "📊 Skill Roadmap", "🎯 Match with My CV"])
     with tab_all:
         render_browse_tab(jobs, filters)
+    with tab_roadmap:
+        render_roadmap_tab(jobs)
     with tab_cv:
         render_cv_tab(jobs, filters)
 
