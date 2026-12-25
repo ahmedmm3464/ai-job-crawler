@@ -1,7 +1,8 @@
-"""Streamlit Dashboard for the AI/ML/DL/CV/NLP Job Crawler + CV Matcher."""
+"""Modern Streamlit UI for the AI/ML/DL/CV/NLP Job Crawler + CV Matcher."""
 
 from __future__ import annotations
 
+import html
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,10 +17,123 @@ import matcher
 DATA_PATH = Path(__file__).parent / "output" / "jobs.json"
 
 st.set_page_config(
-    page_title="AI / ML / DL / CV / NLP Jobs",
+    page_title="AI / ML Job Radar",
     page_icon="🤖",
     layout="wide",
+    initial_sidebar_state="expanded",
 )
+
+CUSTOM_CSS = """
+<style>
+  .stApp {
+    background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+    color: #e2e8f0;
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(139,92,246,0.16));
+    border: 1px solid rgba(148,163,184,0.22);
+    border-radius: 18px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    margin: 0 0 6px 0;
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.98rem;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: rgba(30,41,59,0.85);
+    border: 1px solid rgba(148,163,184,0.18);
+    border-radius: 14px;
+    padding: 14px 18px;
+  }
+  .kpi-label { color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-value { color: #f8fafc; font-size: 1.7rem; font-weight: 700; margin-top: 2px; }
+  .job-card {
+    background: rgba(30,41,59,0.78);
+    border: 1px solid rgba(148,163,184,0.18);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+  .job-card:hover {
+    border-color: rgba(56,189,248,0.55);
+  }
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .job-company {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #38bdf8;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .job-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin: 2px 0 6px 0;
+  }
+  .job-meta {
+    color: #94a3b8;
+    font-size: 0.84rem;
+    margin-bottom: 8px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    margin: 2px 5px 2px 0;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .b-domain { background: rgba(56,189,248,0.16); color: #7dd3fc; border-color: rgba(56,189,248,0.35); }
+  .b-level  { background: rgba(167,139,250,0.16); color: #c4b5fd; border-color: rgba(167,139,250,0.35); }
+  .b-skill  { background: rgba(16,185,129,0.15); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+  .score-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .score-hi  { background: rgba(16,185,129,0.22); color: #34d399; border: 1px solid rgba(16,185,129,0.45); }
+  .score-mid { background: rgba(250,204,21,0.18); color: #fde047; border: 1px solid rgba(250,204,21,0.4); }
+  .score-low { background: rgba(148,163,184,0.18); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
+  .apply-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #0284c7, #6366f1);
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .apply-btn:hover { opacity: 0.9; }
+</style>
+"""
 
 
 def load_jobs_data() -> tuple[list[dict], str]:
@@ -42,6 +156,71 @@ def format_timestamp(iso_str: str) -> str:
         return iso_str
 
 
+def render_kpis(df: pd.DataFrame) -> None:
+    total = len(df)
+    companies = df["company"].nunique() if not df.empty else 0
+    juniors = int(df["levels"].str.contains("Junior", na=False).sum()) if not df.empty else 0
+    masters = int(df["levels"].str.contains("Master", na=False).sum()) if not df.empty else 0
+    st.markdown(
+        f"""
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="kpi-label">Matching Jobs</div><div class="kpi-value">{total}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Companies</div><div class="kpi-value">{companies}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Junior / New Grad</div><div class="kpi-value">{juniors}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Master's / Intern</div><div class="kpi-value">{masters}</div></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def _badges(csv_text: str, css_class: str, limit: int = 6) -> str:
+    if not csv_text or csv_text == "-":
+        return ""
+    items = [i.strip() for i in str(csv_text).split(",") if i.strip()][:limit]
+    return "".join(f'<span class="badge {css_class}">{html.escape(i)}</span>' for i in items)
+
+
+def render_job_card(job: dict, show_score: bool = False) -> None:
+    company = html.escape(str(job.get("company", "")))
+    title = html.escape(str(job.get("title", "")))
+    location = html.escape(str(job.get("location", "Not specified")))
+    updated = html.escape(str(job.get("updated_at") or "Recent"))
+    url = html.escape(str(job.get("url", "#")))
+    source = html.escape(str(job.get("source", "")))
+
+    domain_badges = _badges(job.get("domains", ""), "b-domain")
+    level_badges = _badges(job.get("levels", ""), "b-level")
+    skill_badges = _badges(job.get("matched_skills", ""), "b-skill", limit=8) if show_score else ""
+
+    score_html = ""
+    if show_score:
+        score = int(job.get("match_score", 0))
+        s_cls = "score-hi" if score >= 70 else ("score-mid" if score >= 45 else "score-low")
+        score_html = f'<div class="score-pill {s_cls}">{score}% Match</div>'
+
+    skills_row = f'<div style="margin-top:4px;">{skill_badges}</div>' if skill_badges else ""
+
+    st.markdown(
+        f"""
+        <div class="job-card">
+          <div class="job-header">
+            <div>
+              <div class="job-company">{company} · {source}</div>
+              <div class="job-title">{title}</div>
+              <div class="job-meta">📍 {location} &nbsp;·&nbsp; 🕒 {updated}</div>
+            </div>
+            {score_html}
+          </div>
+          <div>{domain_badges}{level_badges}</div>
+          {skills_row}
+          <a class="apply-btn" href="{url}" target="_blank" rel="noopener">Open & Apply ↗</a>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_browse_tab(jobs: list[dict], filters: dict) -> None:
     df = pd.DataFrame(jobs)
 
@@ -52,76 +231,74 @@ def render_browse_tab(jobs: list[dict], filters: dict) -> None:
             | df["company"].str.lower().str.contains(q, na=False)
             | df["domains"].str.lower().str.contains(q, na=False)
         ]
-
     if filters["domains"]:
         df = df[df["domains"].apply(lambda d: any(dom in str(d).split(", ") for dom in filters["domains"]))]
-
     if filters["levels"]:
         df = df[df["levels"].apply(lambda l: any(lv in str(l).split(", ") for lv in filters["levels"]))]
-
     if filters["companies"]:
         df = df[df["company"].isin(filters["companies"])]
-
     if filters["location_q"]:
         df = df[df["location"].str.lower().str.contains(filters["location_q"].lower(), na=False)]
 
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Matching Jobs", len(df))
-    m2.metric("Companies", df["company"].nunique() if not df.empty else 0)
-    m3.metric("Junior / New Grad", int(df["levels"].str.contains("Junior", na=False).sum()) if not df.empty else 0)
-    m4.metric("Master's / Intern", int(df["levels"].str.contains("Master", na=False).sum()) if not df.empty else 0)
+    df = df.sort_values(by=["updated_at", "company"], ascending=[False, True])
+    render_kpis(df)
 
-    display_cols = ["company", "title", "domains", "levels", "location", "updated_at", "url"]
-    st.dataframe(
-        df[display_cols].sort_values(by=["updated_at", "company"], ascending=[False, True]),
-        use_container_width=True,
-        hide_index=True,
-        column_config={
-            "company": st.column_config.TextColumn("Company", width="small"),
-            "title": st.column_config.TextColumn("Title", width="large"),
-            "domains": st.column_config.TextColumn("Domains", width="small"),
-            "levels": st.column_config.TextColumn("Levels", width="medium"),
-            "location": st.column_config.TextColumn("Location", width="medium"),
-            "updated_at": st.column_config.TextColumn("Updated", width="small"),
-            "url": st.column_config.LinkColumn("Apply", display_text="Open Job"),
-        },
-    )
+    if df.empty:
+        st.info("No jobs match the current filters.")
+        return
 
-    csv_bytes = df[display_cols].to_csv(index=False).encode("utf-8-sig")
-    st.download_button(
-        label="Download filtered jobs (CSV)",
-        data=csv_bytes,
-        file_name="ai_ml_jobs_filtered.csv",
-        mime="text/csv",
-    )
+    c1, c2 = st.columns([3, 1])
+    with c1:
+        view_mode = st.radio("View", ["Cards", "Table"], horizontal=True, label_visibility="collapsed")
+    with c2:
+        display_cols = ["company", "title", "domains", "levels", "location", "updated_at", "url"]
+        st.download_button(
+            "Download CSV",
+            data=df[display_cols].to_csv(index=False).encode("utf-8-sig"),
+            file_name="ai_ml_jobs_filtered.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
+
+    if view_mode == "Cards":
+        max_cards = st.slider("Cards to show", 10, min(150, max(10, len(df))), min(30, len(df)), step=10)
+        for record in df.head(max_cards).to_dict(orient="records"):
+            render_job_card(record, show_score=False)
+    else:
+        st.dataframe(
+            df[display_cols],
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "company": st.column_config.TextColumn("Company", width="small"),
+                "title": st.column_config.TextColumn("Title", width="large"),
+                "domains": st.column_config.TextColumn("Domains", width="small"),
+                "levels": st.column_config.TextColumn("Levels", width="medium"),
+                "location": st.column_config.TextColumn("Location", width="medium"),
+                "updated_at": st.column_config.TextColumn("Updated", width="small"),
+                "url": st.column_config.LinkColumn("Apply", display_text="Open Job"),
+            },
+        )
 
 
 def render_cv_tab(jobs: list[dict], filters: dict) -> None:
-    st.subheader("Upload your CV to get personalized job recommendations")
-    st.caption(
-        "Your CV is processed **locally in memory** — nothing is saved or sent to any external API."
-    )
+    st.subheader("Upload your CV for instant job recommendations")
+    st.caption("Processed **100% locally in memory** — no external API keys, nothing saved.")
 
     c1, c2 = st.columns([1, 1])
     with c1:
-        uploaded = st.file_uploader(
-            "Upload CV (PDF, DOCX, or TXT)",
-            type=["pdf", "docx", "txt", "md"],
-        )
+        uploaded = st.file_uploader("Upload CV (PDF, DOCX, or TXT)", type=["pdf", "docx", "txt", "md"])
     with c2:
         pasted = st.text_area(
-            "Or paste your CV / skills text here",
+            "Or paste your CV / skills",
             height=130,
-            placeholder="e.g. M.Sc. in Computer Science, PyTorch, Computer Vision, YOLO, LLMs, RAG, Python, Docker...",
+            placeholder="M.Sc. AI, PyTorch, Computer Vision, YOLO, LLMs, RAG, Python, Docker...",
         )
 
     cv_text = ""
     if uploaded is not None:
         try:
             cv_text = matcher.extract_text_from_upload(uploaded.name, uploaded.getvalue())
-        except RuntimeError as exc:
-            st.error(str(exc))
-            return
         except Exception as exc:  # noqa: BLE001
             st.error(f"Could not read file: {exc}")
             return
@@ -129,25 +306,29 @@ def render_cv_tab(jobs: list[dict], filters: dict) -> None:
         cv_text = pasted.strip()
 
     if not cv_text.strip():
-        st.info("Upload a PDF/DOCX/TXT resume or paste your skills to see your top matching roles.")
+        st.info("Upload your resume or paste your skills above to see ranked job cards.")
         return
 
     profile = matcher.parse_cv(cv_text)
 
-    # Profile summary
-    st.markdown("### Detected CV Profile")
-    p1, p2, p3 = st.columns(3)
-    p1.metric("Skills Found", len(profile.skills))
-    p2.metric("Detected Domains", ", ".join(profile.domains) if profile.domains else "General AI/ML")
-    p3.metric("Estimated Level", ", ".join(profile.levels))
+    st.markdown(
+        f"""
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="kpi-label">Skills Extracted</div><div class="kpi-value">{len(profile.skills)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Detected Domains</div><div class="kpi-value" style="font-size:1.2rem;">{html.escape(", ".join(profile.domains) or "General AI/ML")}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Estimated Level</div><div class="kpi-value" style="font-size:1.2rem;">{html.escape(", ".join(profile.levels))}</div></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     if profile.skills:
-        st.write("**Extracted skills:** " + " · ".join(f"`{s}`" for s in profile.skills[:25]))
+        skills_html = "".join(f'<span class="badge b-skill">{html.escape(s)}</span>' for s in profile.skills[:30])
+        st.markdown(f"<div style='margin-bottom:14px;'>{skills_html}</div>", unsafe_allow_html=True)
 
-    min_score = st.slider("Minimum Match %", min_value=0, max_value=90, value=25, step=5)
+    min_score = st.slider("Minimum Match %", 0, 90, 25, 5)
     recs = matcher.recommend_jobs(profile, jobs, min_score=min_score)
 
-    # Optional sidebar filters also apply to CV recommendations
     if filters["domains"]:
         recs = [r for r in recs if any(dom in str(r.get("domains", "")).split(", ") for dom in filters["domains"])]
     if filters["levels"]:
@@ -159,73 +340,61 @@ def render_cv_tab(jobs: list[dict], filters: dict) -> None:
         recs = [r for r in recs if loc_q in str(r.get("location", "")).lower()]
 
     if not recs:
-        st.warning("No jobs matched above that threshold. Try lowering **Minimum Match %** or widening sidebar filters.")
+        st.warning("No jobs matched above that threshold. Try lowering **Minimum Match %**.")
         return
 
-    rec_df = pd.DataFrame(recs)
-    show_cols = [
-        "match_score", "company", "title", "matched_domains",
-        "matched_skills", "levels", "location", "url",
-    ]
+    top_col, dl_col = st.columns([3, 1])
+    with top_col:
+        st.success(f"Found **{len(recs)}** recommended jobs for your CV!")
+    with dl_col:
+        show_cols = ["match_score", "company", "title", "matched_domains", "matched_skills", "levels", "location", "url"]
+        st.download_button(
+            "Download CSV",
+            data=pd.DataFrame(recs)[show_cols].to_csv(index=False).encode("utf-8-sig"),
+            file_name="ai_ml_recommended_jobs.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
 
-    st.success(f"Found **{len(rec_df)}** recommended jobs for your CV!")
-    st.dataframe(
-        rec_df[show_cols],
-        use_container_width=True,
-        hide_index=True,
-        column_config={
-            "match_score": st.column_config.ProgressColumn(
-                "Match %", format="%d%%", min_value=0, max_value=100, width="small"
-            ),
-            "company": st.column_config.TextColumn("Company", width="small"),
-            "title": st.column_config.TextColumn("Title", width="large"),
-            "matched_domains": st.column_config.TextColumn("Matched Domains", width="small"),
-            "matched_skills": st.column_config.TextColumn("Matched Skills", width="medium"),
-            "levels": st.column_config.TextColumn("Levels", width="small"),
-            "location": st.column_config.TextColumn("Location", width="medium"),
-            "url": st.column_config.LinkColumn("Apply", display_text="Open Job"),
-        },
-    )
-
-    csv_bytes = rec_df[show_cols].to_csv(index=False).encode("utf-8-sig")
-    st.download_button(
-        label="Download recommended jobs (CSV)",
-        data=csv_bytes,
-        file_name="ai_ml_recommended_jobs.csv",
-        mime="text/csv",
-    )
+    for rec in recs[:40]:
+        render_job_card(rec, show_score=True)
 
 
 def main() -> None:
-    st.title("AI / ML / DL / CV / NLP Jobs")
-    st.caption(
-        "FAANG / MAANG / FAANG+ & top AI companies — filtered for "
-        "**Junior, Mid-Level, and Master's** roles. Auto-updated every **6 hours** via GitHub Actions."
-    )
-
+    st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
     jobs, generated_at = load_jobs_data()
+
+    st.markdown(
+        f"""
+        <div class="hero">
+          <h1>AI / ML Job Radar</h1>
+          <p>
+            FAANG · MAANG · FAANG+ &amp; top AI labs — curated for
+            <strong>AI/ML · ML · DL · CV · NLP</strong> (Junior, Mid-Level &amp; Master's).
+            &nbsp;·&nbsp; Last updated: <strong>{html.escape(format_timestamp(generated_at))}</strong>
+          </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     with st.sidebar:
         st.header("Filters")
-        search_q = st.text_input("Search title / keyword", placeholder="e.g. PyTorch, LLM, vision, intern...")
-
-        all_domains = sorted(config.DOMAIN_KEYWORDS.keys())
-        selected_domains = st.multiselect("Domain", all_domains, default=[])
-
-        level_options = ["Junior", "Mid-Level", "Master's", "Unspecified (Non-Senior)"]
-        selected_levels = st.multiselect("Level", level_options, default=[])
-
+        search_q = st.text_input("Search", placeholder="PyTorch, LLM, vision, intern...")
+        selected_domains = st.multiselect("Domain", sorted(config.DOMAIN_KEYWORDS.keys()), default=[])
+        selected_levels = st.multiselect(
+            "Level", ["Junior", "Mid-Level", "Master's", "Unspecified (Non-Senior)"], default=[]
+        )
         companies = sorted({j.get("company", "") for j in jobs if j.get("company")})
         selected_companies = st.multiselect("Company", companies, default=[])
-
-        location_q = st.text_input("Location contains", placeholder="e.g. Remote, London, New York")
+        location_q = st.text_input("Location contains", placeholder="Remote, London, New York...")
 
         st.divider()
-        st.write(f"**Last updated:** {format_timestamp(generated_at)}")
+        st.caption(f"Auto-updates every **6 hours** via GitHub Actions.")
         if st.button("Run Live Crawl Now", use_container_width=True):
             with st.spinner("Crawling Greenhouse, Ashby, Lever, and Amazon Jobs..."):
                 crawler.main()
-            st.success("Jobs updated! Reloading...")
+            st.success("Updated!")
             st.rerun()
 
     filters = {
@@ -240,21 +409,13 @@ def main() -> None:
         cols = st.columns(4)
         for idx, link in enumerate(config.DIRECT_FAANG_SEARCH_LINKS):
             with cols[idx % 4]:
-                st.link_button(
-                    f"{link['company']}",
-                    link["url"],
-                    help=link["note"],
-                    use_container_width=True,
-                )
+                st.link_button(link["company"], link["url"], help=link["note"], use_container_width=True)
 
     if not jobs:
-        st.info(
-            "No crawled job data found yet (`output/jobs.json`). "
-            "Click **Run Live Crawl Now** in the sidebar or wait for the GitHub Actions schedule."
-        )
+        st.info("No job data yet (`output/jobs.json`). Click **Run Live Crawl Now** in the sidebar.")
         return
 
-    tab_all, tab_cv = st.tabs(["📋 Browse All Jobs", "🎯 Match with My CV"])
+    tab_all, tab_cv = st.tabs(["🔥 Browse Jobs", "🎯 Match with My CV"])
     with tab_all:
         render_browse_tab(jobs, filters)
     with tab_cv:
