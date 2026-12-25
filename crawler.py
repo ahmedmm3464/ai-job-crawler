@@ -43,6 +43,9 @@ class Job:
     url: str
     updated_at: str = ""
     description_snippet: str = ""
+    role_tags: str = ""
+    degrees: str = ""
+    updated_at_iso: str = ""
 
 
 def _clean_text(text: str | None) -> str:
@@ -92,6 +95,28 @@ def detect_levels(title: str, description: str = "") -> list[str]:
     return levels
 
 
+def detect_role_tags(title: str, description: str = "") -> list[str]:
+    title_l = f" {title.lower()} "
+    desc_l = f" {description[:1200].lower()} "
+    tags = []
+    for tag, keywords in config.ROLE_TAG_KEYWORDS.items():
+        if any(kw in title_l for kw in keywords):
+            tags.append(tag)
+        elif tag in ("Research", "Engineering", "Data / Science") and any(kw in desc_l for kw in keywords):
+            if not tags:
+                tags.append(tag)
+    return tags or ["Engineering"]
+
+
+def detect_degrees(title: str, description: str = "") -> list[str]:
+    text_l = f" {title.lower()} {description[:2500].lower()} "
+    degrees = []
+    for deg, keywords in config.DEGREE_KEYWORDS.items():
+        if any(kw in text_l for kw in keywords):
+            degrees.append(deg)
+    return degrees
+
+
 def evaluate_job(
     company: str,
     title: str,
@@ -115,6 +140,9 @@ def evaluate_job(
     if not include_unspecified and levels == ["Unspecified (Non-Senior)"]:
         return None
 
+    role_tags = detect_role_tags(title, description)
+    degrees = detect_degrees(title, description)
+
     return Job(
         company=company,
         title=title.strip(),
@@ -125,6 +153,9 @@ def evaluate_job(
         url=url.strip(),
         updated_at=updated_at[:10] if updated_at else "",
         description_snippet=description[:1200].strip(),
+        role_tags=", ".join(role_tags),
+        degrees=", ".join(degrees),
+        updated_at_iso=updated_at,
     )
 
 
@@ -270,7 +301,10 @@ def deduplicate(jobs: Iterable[Job]) -> list[Job]:
 
 
 def save_csv(jobs: list[Job], path: Path) -> None:
-    fields = ["company", "title", "location", "domains", "levels", "source", "updated_at", "url"]
+    fields = [
+        "company", "title", "location", "domains", "levels",
+        "role_tags", "degrees", "source", "updated_at", "url",
+    ]
     with path.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
