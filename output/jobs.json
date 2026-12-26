@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T04:02:05.266327+00:00",
+  "generated_at": "2026-12-26T12:13:48.515502+00:00",
   "total_jobs": 2580,
   "direct_faang_links": [
     {
@@ -25991,6 +25991,20 @@
       "title": "Software Engineer",
       "location": "Menlo Park, CA",
       "domains": "CV, NLP",
+      "levels": "Master's",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/8477132?t=gh_src=&gh_jid=8477132",
+      "updated_at": "2026-12-17",
+      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. We're looking for an exceptional Software Engineer to help shape the future of our core platforms, products, and customer experiences. FinTech is one of the most complex and rapidly evolving spaces in technology, and the challenges we're tackling require deep innovation, critical thinking, and scale that don't always have strong precedents. You'll take on a highly influential role shaping v",
+      "role_tags": "Engineering",
+      "degrees": "",
+      "updated_at_iso": "2026-12-17T11:58:47-05:00"
+    },
+    {
+      "company": "Robinhood",
+      "title": "Software Engineer",
+      "location": "Menlo Park, CA",
+      "domains": "CV, NLP",
       "levels": "Unspecified (Non-Senior)",
       "source": "Greenhouse",
       "url": "https://boards.greenhouse.io/robinhood/jobs/8477136?t=gh_src=&gh_jid=8477136",
@@ -25999,6 +26013,20 @@
       "role_tags": "Engineering",
       "degrees": "",
       "updated_at_iso": "2026-12-17T11:58:28-05:00"
+    },
+    {
+      "company": "Robinhood",
+      "title": "Software Engineer",
+      "location": "New York, NY",
+      "domains": "CV, NLP",
+      "levels": "Unspecified (Non-Senior)",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/8477099?t=gh_src=&gh_jid=8477099",
+      "updated_at": "2026-12-17",
+      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. We're looking for an exceptional Software Engineer to help shape the future of our core platforms, products, and customer experiences. FinTech is one of the most complex and rapidly evolving spaces in technology, and the challenges we're tackling require deep innovation, critical thinking, and scale that don't always have strong precedents. You'll take on a highly influential role shaping v",
+      "role_tags": "Engineering",
+      "degrees": "",
+      "updated_at_iso": "2026-12-17T11:56:52-05:00"
     },
     {
       "company": "Robinhood",
@@ -26019,20 +26047,6 @@
       "title": "Software Engineer",
       "location": "New York, NY",
       "domains": "CV, NLP",
-      "levels": "Unspecified (Non-Senior)",
-      "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/robinhood/jobs/8477099?t=gh_src=&gh_jid=8477099",
-      "updated_at": "2026-12-17",
-      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. We're looking for an exceptional Software Engineer to help shape the future of our core platforms, products, and customer experiences. FinTech is one of the most complex and rapidly evolving spaces in technology, and the challenges we're tackling require deep innovation, critical thinking, and scale that don't always have strong precedents. You'll take on a highly influential role shaping v",
-      "role_tags": "Engineering",
-      "degrees": "",
-      "updated_at_iso": "2026-12-17T11:56:52-05:00"
-    },
-    {
-      "company": "Robinhood",
-      "title": "Software Engineer",
-      "location": "New York, NY",
-      "domains": "CV, NLP",
       "levels": "Master's",
       "source": "Greenhouse",
       "url": "https://boards.greenhouse.io/robinhood/jobs/8477126?t=gh_src=&gh_jid=8477126",
@@ -26041,34 +26055,6 @@
       "role_tags": "Engineering",
       "degrees": "",
       "updated_at_iso": "2026-12-17T11:57:11-05:00"
-    },
-    {
-      "company": "Robinhood",
-      "title": "Software Engineer",
-      "location": "Menlo Park, CA",
-      "domains": "CV, NLP",
-      "levels": "Master's",
-      "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/robinhood/jobs/8477132?t=gh_src=&gh_jid=8477132",
-      "updated_at": "2026-12-17",
-      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. We're looking for an exceptional Software Engineer to help shape the future of our core platforms, products, and customer experiences. FinTech is one of the most complex and rapidly evolving spaces in technology, and the challenges we're tackling require deep innovation, critical thinking, and scale that don't always have strong precedents. You'll take on a highly influential role shaping v",
-      "role_tags": "Engineering",
-      "degrees": "",
-      "updated_at_iso": "2026-12-17T11:58:47-05:00"
-    },
-    {
-      "company": "Robinhood",
-      "title": "Software Engineer",
-      "location": "Menlo Park, CA",
-      "domains": "CV, NLP",
-      "levels": "Master's",
-      "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/robinhood/jobs/8469139?t=gh_src=&gh_jid=8469139",
-      "updated_at": "2026-12-17",
-      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. We're looking for an exceptional Software Engineer to help shape the future of our core platforms, products, and customer experiences. FinTech is one of the most complex and rapidly evolving spaces in technology, and the challenges we're tackling require deep innovation, critical thinking, and scale that don't always have strong precedents. You'll take on a highly influential role shaping v",
-      "role_tags": "Engineering",
-      "degrees": "",
-      "updated_at_iso": "2026-12-17T11:59:23-05:00"
     },
     {
       "company": "Robinhood",
@@ -26097,6 +26083,20 @@
       "role_tags": "Engineering",
       "degrees": "",
       "updated_at_iso": "2026-12-17T12:00:02-05:00"
+    },
+    {
+      "company": "Robinhood",
+      "title": "Software Engineer",
+      "location": "Menlo Park, CA",
+      "domains": "CV, NLP",
+      "levels": "Master's",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/8469139?t=gh_src=&gh_jid=8469139",
+      "updated_at": "2026-12-17",
+      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. We're looking for an exceptional Software Engineer to help shape the future of our core platforms, products, and customer experiences. FinTech is one of the most complex and rapidly evolving spaces in technology, and the challenges we're tackling require deep innovation, critical thinking, and scale that don't always have strong precedents. You'll take on a highly influential role shaping v",
+      "role_tags": "Engineering",
+      "degrees": "",
+      "updated_at_iso": "2026-12-17T11:59:23-05:00"
     },
     {
       "company": "Robinhood",
