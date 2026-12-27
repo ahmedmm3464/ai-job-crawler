@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T03:45:34.928352+00:00",
+  "generated_at": "2026-12-27T12:28:21.443460+00:00",
   "total_jobs": 2577,
   "direct_faang_links": [
     {
@@ -25126,11 +25126,11 @@
       "levels": "Mid-Level, Master's",
       "source": "Greenhouse",
       "url": "https://job-boards.greenhouse.io/reddit/jobs/8282760",
-      "updated_at": "2026-12-24",
+      "updated_at": "2026-12-27",
       "description_snippet": "Reddit is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and comment on the topics they care most about. With 100,000+ active communities and approximately 130 million daily active unique visitors, Reddit is one of the internet’s largest sources of information. For more information, visit www.redditinc.com . We are looking for a talented and driven individual to be a key part of our Analytics Engineering team within the Data Science organization. We are looking for someone who can work closely with Data Scientists and Engineers across diverse areas of the organization (Consumer, Ads, and Marketing) to curate, develop, and deploy the right data and analytic tooling to drive Reddit’s product forward and provide a data and tooling foundation that will last decades. Your work will empower thousands of your colleagues to improve the user experience and grow our consumer base. Successful candidates have a strong track record of understanding and deeply caring about the purpose of data to support business goals, and can act as an effective condui",
       "role_tags": "Research, Engineering, Data / Science",
       "degrees": "Bachelor's",
-      "updated_at_iso": "2026-12-24T19:14:26-05:00"
+      "updated_at_iso": "2026-12-27T07:14:40-05:00"
     },
     {
       "company": "Reddit",
@@ -25961,20 +25961,6 @@
     {
       "company": "Robinhood",
       "title": "Software Engineer",
-      "location": "Bellevue, WA",
-      "domains": "CV, NLP",
-      "levels": "Unspecified (Non-Senior)",
-      "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/robinhood/jobs/8469412?t=gh_src=&gh_jid=8469412",
-      "updated_at": "2026-12-17",
-      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. We're looking for an exceptional Software Engineer to help shape the future of our core platforms, products, and customer experiences. FinTech is one of the most complex and rapidly evolving spaces in technology, and the challenges we're tackling require deep innovation, critical thinking, and scale that don't always have strong precedents. You'll take on a highly influential role shaping v",
-      "role_tags": "Engineering",
-      "degrees": "",
-      "updated_at_iso": "2026-12-17T12:00:26-05:00"
-    },
-    {
-      "company": "Robinhood",
-      "title": "Software Engineer",
       "location": "New York, NY",
       "domains": "CV, NLP",
       "levels": "Unspecified (Non-Senior)",
@@ -25999,6 +25985,20 @@
       "role_tags": "Engineering",
       "degrees": "",
       "updated_at_iso": "2026-12-17T11:58:28-05:00"
+    },
+    {
+      "company": "Robinhood",
+      "title": "Software Engineer",
+      "location": "Bellevue, WA",
+      "domains": "CV, NLP",
+      "levels": "Unspecified (Non-Senior)",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/8469412?t=gh_src=&gh_jid=8469412",
+      "updated_at": "2026-12-17",
+      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. We're looking for an exceptional Software Engineer to help shape the future of our core platforms, products, and customer experiences. FinTech is one of the most complex and rapidly evolving spaces in technology, and the challenges we're tackling require deep innovation, critical thinking, and scale that don't always have strong precedents. You'll take on a highly influential role shaping v",
+      "role_tags": "Engineering",
+      "degrees": "",
+      "updated_at_iso": "2026-12-17T12:00:26-05:00"
     },
     {
       "company": "Robinhood",
@@ -26035,20 +26035,6 @@
       "domains": "CV, NLP",
       "levels": "Master's",
       "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/robinhood/jobs/8469399?t=gh_src=&gh_jid=8469399",
-      "updated_at": "2026-12-17",
-      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. We're looking for an exceptional Software Engineer to help shape the future of our core platforms, products, and customer experiences. FinTech is one of the most complex and rapidly evolving spaces in technology, and the challenges we're tackling require deep innovation, critical thinking, and scale that don't always have strong precedents. You'll take on a highly influential role shaping v",
-      "role_tags": "Engineering",
-      "degrees": "",
-      "updated_at_iso": "2026-12-17T11:57:47-05:00"
-    },
-    {
-      "company": "Robinhood",
-      "title": "Software Engineer",
-      "location": "Menlo Park, CA",
-      "domains": "CV, NLP",
-      "levels": "Master's",
-      "source": "Greenhouse",
       "url": "https://boards.greenhouse.io/robinhood/jobs/8469139?t=gh_src=&gh_jid=8469139",
       "updated_at": "2026-12-17",
       "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. We're looking for an exceptional Software Engineer to help shape the future of our core platforms, products, and customer experiences. FinTech is one of the most complex and rapidly evolving spaces in technology, and the challenges we're tackling require deep innovation, critical thinking, and scale that don't always have strong precedents. You'll take on a highly influential role shaping v",
@@ -26069,6 +26055,20 @@
       "role_tags": "Engineering",
       "degrees": "",
       "updated_at_iso": "2026-12-17T12:00:02-05:00"
+    },
+    {
+      "company": "Robinhood",
+      "title": "Software Engineer",
+      "location": "Menlo Park, CA",
+      "domains": "CV, NLP",
+      "levels": "Master's",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/8469399?t=gh_src=&gh_jid=8469399",
+      "updated_at": "2026-12-17",
+      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. We're looking for an exceptional Software Engineer to help shape the future of our core platforms, products, and customer experiences. FinTech is one of the most complex and rapidly evolving spaces in technology, and the challenges we're tackling require deep innovation, critical thinking, and scale that don't always have strong precedents. You'll take on a highly influential role shaping v",
+      "role_tags": "Engineering",
+      "degrees": "",
+      "updated_at_iso": "2026-12-17T11:57:47-05:00"
     },
     {
       "company": "Robinhood",
@@ -26199,20 +26199,6 @@
     {
       "company": "Robinhood",
       "title": "Software Engineer, Web3 Backend",
-      "location": "Menlo Park, CA; New York, NY",
-      "domains": "CV, NLP",
-      "levels": "Master's",
-      "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/robinhood/jobs/8258305?t=gh_src=&gh_jid=8258305",
-      "updated_at": "2026-11-09",
-      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. As a Software Engineer , you’ll build and own backend services, infrastructure, and data systems that support Robinhood’s next-generation crypto, web3, and wallet offerings. You’ll develop innovative solutions to deliver a best-in-class trading experience for cryptocurrencies and tokenized assets—including perpetual futures—to customers worldwide, while solving complex scalability and corre",
-      "role_tags": "Engineering",
-      "degrees": "",
-      "updated_at_iso": "2026-11-09T09:45:40-05:00"
-    },
-    {
-      "company": "Robinhood",
-      "title": "Software Engineer, Web3 Backend",
       "location": "Toronto, Canada",
       "domains": "CV, NLP",
       "levels": "Master's",
@@ -26223,6 +26209,20 @@
       "role_tags": "Engineering",
       "degrees": "",
       "updated_at_iso": "2026-11-09T09:45:42-05:00"
+    },
+    {
+      "company": "Robinhood",
+      "title": "Software Engineer, Web3 Backend",
+      "location": "Menlo Park, CA; New York, NY",
+      "domains": "CV, NLP",
+      "levels": "Master's",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/8258305?t=gh_src=&gh_jid=8258305",
+      "updated_at": "2026-11-09",
+      "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. As a Software Engineer , you’ll build and own backend services, infrastructure, and data systems that support Robinhood’s next-generation crypto, web3, and wallet offerings. You’ll develop innovative solutions to deliver a best-in-class trading experience for cryptocurrencies and tokenized assets—including perpetual futures—to customers worldwide, while solving complex scalability and corre",
+      "role_tags": "Engineering",
+      "degrees": "",
+      "updated_at_iso": "2026-11-09T09:45:40-05:00"
     },
     {
       "company": "Robinhood",
@@ -26283,20 +26283,6 @@
     {
       "company": "Samsara",
       "title": "Applied Scientist, Safety AI",
-      "location": "Remote - DC; Remote - NYC; Remote - SF Bay Area; Remote - US",
-      "domains": "AIML, ML, CV",
-      "levels": "Master's",
-      "source": "Greenhouse",
-      "url": "https://www.samsara.com/company/careers/roles/8430056?gh_jid=8430056",
-      "updated_at": "2026-12-16",
-      "description_snippet": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping improve the safety, efficiency and sustainability of the physical operations that power our global economy. Representing more than 40% of global GDP, these industries are the infrastructure of our planet, including agriculture, construction, field services, transportation, and manufacturing — and we are excited to help digitally transform their operations at scale. Working at Samsara means you’ll help define the future of physical operations and be on a team that’s shaping an exciting array of product solutions, including Video-Based Safety, Vehicle Telematics, Apps and Driver Workflows, and Equipment Monitoring. As part of a recently public company, you’ll have the autonomy and support to make an impact as we build for the long term. About the role A fleet team doesn’t need another video clip to review. It needs to know what happened and whether to act. Samsara’s Safety AI team builds computer",
-      "role_tags": "Research",
-      "degrees": "",
-      "updated_at_iso": "2026-12-16T12:26:51-05:00"
-    },
-    {
-      "company": "Samsara",
-      "title": "Applied Scientist, Safety AI",
       "location": "Remote - Calgary; Remote - Canada; Remote - Montreal; Remote - Toronto",
       "domains": "AIML, ML, CV",
       "levels": "Master's",
@@ -26307,6 +26293,20 @@
       "role_tags": "Research",
       "degrees": "",
       "updated_at_iso": "2026-12-17T15:33:30-05:00"
+    },
+    {
+      "company": "Samsara",
+      "title": "Applied Scientist, Safety AI",
+      "location": "Remote - DC; Remote - NYC; Remote - SF Bay Area; Remote - US",
+      "domains": "AIML, ML, CV",
+      "levels": "Master's",
+      "source": "Greenhouse",
+      "url": "https://www.samsara.com/company/careers/roles/8430056?gh_jid=8430056",
+      "updated_at": "2026-12-16",
+      "description_snippet": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping improve the safety, efficiency and sustainability of the physical operations that power our global economy. Representing more than 40% of global GDP, these industries are the infrastructure of our planet, including agriculture, construction, field services, transportation, and manufacturing — and we are excited to help digitally transform their operations at scale. Working at Samsara means you’ll help define the future of physical operations and be on a team that’s shaping an exciting array of product solutions, including Video-Based Safety, Vehicle Telematics, Apps and Driver Workflows, and Equipment Monitoring. As part of a recently public company, you’ll have the autonomy and support to make an impact as we build for the long term. About the role A fleet team doesn’t need another video clip to review. It needs to know what happened and whether to act. Samsara’s Safety AI team builds computer",
+      "role_tags": "Research",
+      "degrees": "",
+      "updated_at_iso": "2026-12-16T12:26:51-05:00"
     },
     {
       "company": "Samsara",
@@ -26535,20 +26535,6 @@
     {
       "company": "Scale AI",
       "title": "Product Manager of AI Applications, Global Public Sector",
-      "location": "Riyadh, Saudi Arabia",
-      "domains": "AIML, NLP",
-      "levels": "Master's",
-      "source": "Greenhouse",
-      "url": "https://job-boards.greenhouse.io/scaleai/jobs/4650514005",
-      "updated_at": "2026-12-19",
-      "description_snippet": "Scale is growing rapidly, and joining the Global Public Sector team is an opportunity to work on one of the most exciting and quickly expanding teams at Scale. This team is responsible for generating, executing, and fostering Scale’s work with governments and government-backed entities outside of the United States.&nbsp; We develop bespoke solutions that leverage our customers’ proprietary data and expertise to transform their organizations with AI. We work with them to understand their pain points and workflows and then forward deploy our team to build cutting-edge solutions. The applications we build are powered by the Scale GenAI Platform, a full stack product to build, test and deploy frontier AI systems. Developing custom AI applications Building custom LLMs Providing high-quality training data for research and government institutions building LLMs Developing partnerships to foster regional talent growth and AI adoption We are looking for an entrepreneurial and experienced product leader to play a pivotal role in the ideation and development of transformative AI solutions. The ideal candidate has deep experience with AI/ML application development, can think strategically about",
-      "role_tags": "Research",
-      "degrees": "",
-      "updated_at_iso": "2026-12-19T09:02:54-05:00"
-    },
-    {
-      "company": "Scale AI",
-      "title": "Product Manager of AI Applications, Global Public Sector",
       "location": "Doha, Qatar ; Dubai, UAE",
       "domains": "AIML, NLP",
       "levels": "Master's",
@@ -26559,6 +26545,20 @@
       "role_tags": "Research",
       "degrees": "",
       "updated_at_iso": "2026-11-18T19:40:55-05:00"
+    },
+    {
+      "company": "Scale AI",
+      "title": "Product Manager of AI Applications, Global Public Sector",
+      "location": "Riyadh, Saudi Arabia",
+      "domains": "AIML, NLP",
+      "levels": "Master's",
+      "source": "Greenhouse",
+      "url": "https://job-boards.greenhouse.io/scaleai/jobs/4650514005",
+      "updated_at": "2026-12-19",
+      "description_snippet": "Scale is growing rapidly, and joining the Global Public Sector team is an opportunity to work on one of the most exciting and quickly expanding teams at Scale. This team is responsible for generating, executing, and fostering Scale’s work with governments and government-backed entities outside of the United States.&nbsp; We develop bespoke solutions that leverage our customers’ proprietary data and expertise to transform their organizations with AI. We work with them to understand their pain points and workflows and then forward deploy our team to build cutting-edge solutions. The applications we build are powered by the Scale GenAI Platform, a full stack product to build, test and deploy frontier AI systems. Developing custom AI applications Building custom LLMs Providing high-quality training data for research and government institutions building LLMs Developing partnerships to foster regional talent growth and AI adoption We are looking for an entrepreneurial and experienced product leader to play a pivotal role in the ideation and development of transformative AI solutions. The ideal candidate has deep experience with AI/ML application development, can think strategically about",
+      "role_tags": "Research",
+      "degrees": "",
+      "updated_at_iso": "2026-12-19T09:02:54-05:00"
     },
     {
       "company": "Scale AI",
@@ -26619,20 +26619,6 @@
     {
       "company": "Scale AI",
       "title": "Software Engineer - New Grad",
-      "location": "San Francisco, CA",
-      "domains": "DL",
-      "levels": "Junior, Master's",
-      "source": "Greenhouse",
-      "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730836005",
-      "updated_at": "2026-11-18",
-      "description_snippet": "At Scale, our mission is to develop reliable AI systems for the world's most important decisions. For 10 years, Scale has provided the high-quality data and full-stack technologies that power the world's leading models, and has helped enterprises and governments build, deploy, and oversee AI applications that deliver real impact. We work closely with industry leaders like Meta, Ernst &amp; Young, Mayo Clinic, Time Inc., the Government of Qatar, and U.S. government agencies including the Army and Air Force. Every industry is moving AI to the center of operations, but there is still no clear blueprint for getting from pilot to profit. That is the problem our engineers work on. As a New Grad Software Engineer, you will own meaningful, customer-facing work from day one — shipping products, talking directly to the customers who use them, and iterating fast. Example Projects Build reinforcement learning and post-training data pipelines that power frontier model development Develop evaluation infrastructure that measures model reliability for enterprise and public sector customers Ship agentic AI applications and the tooling that makes them observable, testable, and safe to deploy Ship to",
-      "role_tags": "Engineering, New Grad",
-      "degrees": "Bachelor's",
-      "updated_at_iso": "2026-11-18T19:40:55-05:00"
-    },
-    {
-      "company": "Scale AI",
-      "title": "Software Engineer - New Grad",
       "location": "Doha, Qatar",
       "domains": "DL, NLP",
       "levels": "Junior, Master's",
@@ -26640,6 +26626,20 @@
       "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
       "updated_at": "2026-11-18",
       "description_snippet": "At Scale, our mission is to develop reliable AI systems for the world's most important decisions. For 10 years, Scale has provided the high-quality data and full-stack technologies that power the world's leading models, and has helped enterprises and governments build, deploy, and oversee AI applications that deliver real impact. We work closely with industry leaders like Meta, Ernst &amp; Young, Mayo Clinic, Time Inc., the Government of Qatar, and U.S. government agencies including the Army and Air Force. Every industry is moving AI to the center of operations, but there is still no clear blueprint for getting from pilot to profit. That is the problem our engineers work on. As a New Grad Software Engineer, you will own meaningful, customer-facing work from day one — shipping products, talking directly to the customers who use them, and iterating fast. Scale’s rapidly growing Global Public Sector team is focused on using AI to address critical challenges facing the public sector around the world. Our core work consists of: Creating custom AI applications that will impact millions of citizens Generating high-quality training data for national LLMs Upskilling and advisory services to",
+      "role_tags": "Engineering, New Grad",
+      "degrees": "Bachelor's",
+      "updated_at_iso": "2026-11-18T19:40:55-05:00"
+    },
+    {
+      "company": "Scale AI",
+      "title": "Software Engineer - New Grad",
+      "location": "San Francisco, CA",
+      "domains": "DL",
+      "levels": "Junior, Master's",
+      "source": "Greenhouse",
+      "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730836005",
+      "updated_at": "2026-11-18",
+      "description_snippet": "At Scale, our mission is to develop reliable AI systems for the world's most important decisions. For 10 years, Scale has provided the high-quality data and full-stack technologies that power the world's leading models, and has helped enterprises and governments build, deploy, and oversee AI applications that deliver real impact. We work closely with industry leaders like Meta, Ernst &amp; Young, Mayo Clinic, Time Inc., the Government of Qatar, and U.S. government agencies including the Army and Air Force. Every industry is moving AI to the center of operations, but there is still no clear blueprint for getting from pilot to profit. That is the problem our engineers work on. As a New Grad Software Engineer, you will own meaningful, customer-facing work from day one — shipping products, talking directly to the customers who use them, and iterating fast. Example Projects Build reinforcement learning and post-training data pipelines that power frontier model development Develop evaluation infrastructure that measures model reliability for enterprise and public sector customers Ship agentic AI applications and the tooling that makes them observable, testable, and safe to deploy Ship to",
       "role_tags": "Engineering, New Grad",
       "degrees": "Bachelor's",
       "updated_at_iso": "2026-11-18T19:40:55-05:00"
