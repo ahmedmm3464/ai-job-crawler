@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T04:37:16.979234+00:00",
-  "total_jobs": 2557,
+  "generated_at": "2026-12-31T13:44:39.929649+00:00",
+  "total_jobs": 2555,
   "direct_faang_links": [
     {
       "company": "Google",
@@ -309,20 +309,6 @@
       "role_tags": "Research",
       "degrees": "Master's",
       "updated_at_iso": "December 30, 2026"
-    },
-    {
-      "company": "Amazon",
-      "title": "Applied Scientist I, Prime Video Experiences Technology",
-      "location": "Bengaluru, Karnataka, IND",
-      "domains": "AIML, ML",
-      "levels": "Junior, Master's",
-      "source": "Amazon Jobs",
-      "url": "https://www.amazon.jobs/en/jobs/10635078/applied-scientist-i-prime-video-experiences-technology",
-      "updated_at": "December 2",
-      "description_snippet": "- Experience programming in Java, C++, Python or related language - Experience with SQL and an RDBMS (e.g., Oracle) or Data Warehouse - Experience building machine learning models or developing algorithms for business application - Experience applying theoretical models in an applied environment - Experience implementing algorithms using both toolkits and self-developed code - Have publications at top-tier peer-reviewed conferences or journals Our inclusive culture empowers Amazonians to deliver the best results for our customers. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please visit https://amazon.jobs/content/en/how-we-hire/accommodations for more information. If the country/region you’re applying in isn’t listed, please contact your Recruiting Partner.",
-      "role_tags": "Research",
-      "degrees": "",
-      "updated_at_iso": "December 22, 2026"
     },
     {
       "company": "Amazon",
@@ -704,6 +690,20 @@
     },
     {
       "company": "Amazon",
+      "title": "Delivery Consultant, AI/ML, Professional Services",
+      "location": "Milan, Lombardy, ITA",
+      "domains": "AIML, ML, DL, NLP",
+      "levels": "Mid-Level, Master's",
+      "source": "Amazon Jobs",
+      "url": "https://www.amazon.jobs/en/jobs/10640162/delivery-consultant-ai-ml-professional-services",
+      "updated_at": "December 3",
+      "description_snippet": "- Bachelor's degree in computer science, engineering, mathematics or equivalent, or Bachelor's degree or equivalent in a technical field or equivalent - Speak, write, and read fluently in Italian and English at C1 level or above - 3+ years of experience designing and delivering cloud-based data and AI/ML solutions - Experience in software development with an object-oriented programming language (e.g., Python, Java) - Hands-on experience deploying and hosting generative AI or machine learning solutions in production, including model training or fine-tuning and inference - Working knowledge of machine learning, deep learning, and statistics - Experience designing generative AI solutions, including Retrieval-Augmented Generation (RAG), vector databases, and agent-based architectures - Experience with LLM evaluation, guardrails, and MLOps/LLMOps, including monitoring, cost and performance optimization of inference, and AI security, privacy, and responsible AI practices - Experience in a customer-facing role, with excellent written and verbal communication skills and the ability to present technical solutions to technical and executive audiences - Master's degree or PhD in Computer Scie",
+      "role_tags": "Engineering",
+      "degrees": "Bachelor's, Master's",
+      "updated_at_iso": "December 31, 2026"
+    },
+    {
+      "company": "Amazon",
       "title": "Human-Robot Interaction Applied Scientist, Fauna",
       "location": "New York, New York, USA",
       "domains": "AIML, ML, DL, CV, NLP",
@@ -978,20 +978,6 @@
       "url": "https://www.amazon.jobs/en/jobs/10627644/support-engineer-intelligent-document-processing-cors-rapid-solutions",
       "updated_at": "December 1",
       "description_snippet": "- 1+ years of software development, or 1+ years of technical support experience - Experience troubleshooting and debugging technical systems - Experience scripting in modern program languages - Knowledge of computer science fundamentals such as object-oriented design, operating systems, algorithms, data structures, and complexity analysis - Experience with AWS services (e.g., Lambda, Step Functions, CloudWatch, S3, Bedrock) - Knowledge of OCR tools (e.g., Amazon Textract), image processing, PDF parsing, text extraction, and data validation. - Bachelor's or Master's degree in Computer Science, AI, or a related field - Experience with DevOps practices, CI/CD pipelines, or automation frameworks - Strong communication skills and ability to explain complex technical concepts to non-technical stakeholders Our inclusive culture empowers Amazonians to deliver the best results for our customers. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please visit https://amazon.jobs/content/en/how-we-hire/accommodations for more information. If the country/region you’re ap",
-      "role_tags": "Engineering",
-      "degrees": "Bachelor's, Master's",
-      "updated_at_iso": "December 14, 2026"
-    },
-    {
-      "company": "Amazon",
-      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
-      "location": "Bengaluru, Karnataka, IND",
-      "domains": "CV, NLP",
-      "levels": "Master's",
-      "source": "Amazon Jobs",
-      "url": "https://www.amazon.jobs/en/jobs/10627624/support-engineer-intelligent-document-processing-cors-rapid-solutions",
-      "updated_at": "December 1",
-      "description_snippet": "- 1+ years of software development, or 1+ years of technical support experience - Experience troubleshooting and debugging technical systems - Experience scripting in modern program languages - Knowledge of computer science fundamentals such as object-oriented design, operating systems, algorithms, data structures, and complexity analysis - Basic familiarity with AWS services and cloud-based application environments - Knowledge of OCR tools (e.g., Amazon Textract), image processing, PDF parsing, text extraction, and data validation. - Bachelor's or Master's degree in Computer Science, AI, or a related field - Experience working with large language models and natural language processing techniques - Excellent problem-solving skills and attention to detail - Strong communication skills and ability to explain complex technical concepts to non-technical stakeholders Our inclusive culture empowers Amazonians to deliver the best results for our customers. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please visit https://amazon.jobs/content/en/how-we-hire/acco",
       "role_tags": "Engineering",
       "degrees": "Bachelor's, Master's",
       "updated_at_iso": "December 14, 2026"
@@ -15004,11 +14990,11 @@
       "levels": "Master's",
       "source": "Greenhouse",
       "url": "https://boards.greenhouse.io/cloudflare/jobs/7462801?gh_jid=7462801",
-      "updated_at": "2026-12-04",
+      "updated_at": "2026-12-31",
       "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
       "role_tags": "Engineering",
       "degrees": "",
-      "updated_at_iso": "2026-12-04T14:24:15-05:00"
+      "updated_at_iso": "2026-12-31T06:42:04-05:00"
     },
     {
       "company": "Cloudflare",
@@ -15111,11 +15097,11 @@
     {
       "company": "Cloudflare",
       "title": "Hardware Systems Engineer",
-      "location": "In-Office",
+      "location": "Hybrid",
       "domains": "NLP",
       "levels": "Master's",
       "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/cloudflare/jobs/8223480?gh_jid=8223480",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8325821?gh_jid=8325821",
       "updated_at": "2026-12-04",
       "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
       "role_tags": "Engineering",
@@ -15125,11 +15111,11 @@
     {
       "company": "Cloudflare",
       "title": "Hardware Systems Engineer",
-      "location": "Hybrid",
+      "location": "In-Office",
       "domains": "NLP",
       "levels": "Master's",
       "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/cloudflare/jobs/8325821?gh_jid=8325821",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8223480?gh_jid=8223480",
       "updated_at": "2026-12-04",
       "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
       "role_tags": "Engineering",
@@ -15199,12 +15185,12 @@
       "domains": "NLP",
       "levels": "Master's",
       "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/cloudflare/jobs/8502397?gh_jid=8502397",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8502417?gh_jid=8502417",
       "updated_at": "2026-12-18",
       "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
       "role_tags": "Intern",
       "degrees": "",
-      "updated_at_iso": "2026-12-18T20:01:22-05:00"
+      "updated_at_iso": "2026-12-18T20:01:42-05:00"
     },
     {
       "company": "Cloudflare",
@@ -15213,12 +15199,12 @@
       "domains": "NLP",
       "levels": "Master's",
       "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/cloudflare/jobs/8502417?gh_jid=8502417",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8502397?gh_jid=8502397",
       "updated_at": "2026-12-18",
       "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
       "role_tags": "Intern",
       "degrees": "",
-      "updated_at_iso": "2026-12-18T20:01:42-05:00"
+      "updated_at_iso": "2026-12-18T20:01:22-05:00"
     },
     {
       "company": "Cloudflare",
@@ -15269,20 +15255,6 @@
       "domains": "NLP",
       "levels": "Master's",
       "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/cloudflare/jobs/8476762?gh_jid=8476762",
-      "updated_at": "2026-12-16",
-      "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
-      "role_tags": "Engineering",
-      "degrees": "",
-      "updated_at_iso": "2026-12-16T11:17:40-05:00"
-    },
-    {
-      "company": "Cloudflare",
-      "title": "Network Deployment Engineer",
-      "location": "Hybrid",
-      "domains": "NLP",
-      "levels": "Master's",
-      "source": "Greenhouse",
       "url": "https://boards.greenhouse.io/cloudflare/jobs/8099671?gh_jid=8099671",
       "updated_at": "2026-12-04",
       "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
@@ -15292,17 +15264,31 @@
     },
     {
       "company": "Cloudflare",
+      "title": "Network Deployment Engineer",
+      "location": "Hybrid",
+      "domains": "NLP",
+      "levels": "Master's",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8476762?gh_jid=8476762",
+      "updated_at": "2026-12-16",
+      "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
+      "role_tags": "Engineering",
+      "degrees": "",
+      "updated_at_iso": "2026-12-16T11:17:40-05:00"
+    },
+    {
+      "company": "Cloudflare",
       "title": "Network Deployment Engineer - APJC",
       "location": "Hybrid",
       "domains": "NLP",
       "levels": "Master's",
       "source": "Greenhouse",
       "url": "https://boards.greenhouse.io/cloudflare/jobs/8088046?gh_jid=8088046",
-      "updated_at": "2026-12-04",
+      "updated_at": "2026-12-31",
       "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
       "role_tags": "Engineering",
       "degrees": "",
-      "updated_at_iso": "2026-12-04T14:24:15-05:00"
+      "updated_at_iso": "2026-12-31T04:25:17-05:00"
     },
     {
       "company": "Cloudflare",
@@ -15312,6 +15298,20 @@
       "levels": "Master's",
       "source": "Greenhouse",
       "url": "https://boards.greenhouse.io/cloudflare/jobs/8407666?gh_jid=8407666",
+      "updated_at": "2026-12-04",
+      "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
+      "role_tags": "Engineering",
+      "degrees": "",
+      "updated_at_iso": "2026-12-04T14:24:15-05:00"
+    },
+    {
+      "company": "Cloudflare",
+      "title": "Network Engineer",
+      "location": "In-Office",
+      "domains": "NLP",
+      "levels": "Master's",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8418607?gh_jid=8418607",
       "updated_at": "2026-12-04",
       "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
       "role_tags": "Engineering",
@@ -15348,17 +15348,17 @@
     },
     {
       "company": "Cloudflare",
-      "title": "Network Engineer",
-      "location": "In-Office",
+      "title": "Network Operations Engineer",
+      "location": "Hybrid",
       "domains": "NLP",
       "levels": "Master's",
       "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/cloudflare/jobs/8418607?gh_jid=8418607",
-      "updated_at": "2026-12-04",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8311376?gh_jid=8311376",
+      "updated_at": "2026-12-18",
       "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
       "role_tags": "Engineering",
       "degrees": "",
-      "updated_at_iso": "2026-12-04T14:24:15-05:00"
+      "updated_at_iso": "2026-12-18T02:18:21-05:00"
     },
     {
       "company": "Cloudflare",
@@ -15373,20 +15373,6 @@
       "role_tags": "Engineering",
       "degrees": "",
       "updated_at_iso": "2026-12-04T14:24:15-05:00"
-    },
-    {
-      "company": "Cloudflare",
-      "title": "Network Operations Engineer",
-      "location": "Hybrid",
-      "domains": "NLP",
-      "levels": "Master's",
-      "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/cloudflare/jobs/8311376?gh_jid=8311376",
-      "updated_at": "2026-12-18",
-      "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
-      "role_tags": "Engineering",
-      "degrees": "",
-      "updated_at_iso": "2026-12-18T02:18:21-05:00"
     },
     {
       "company": "Cloudflare",
@@ -16059,20 +16045,6 @@
       "role_tags": "Engineering",
       "degrees": "",
       "updated_at_iso": "2026-12-04T14:24:15-05:00"
-    },
-    {
-      "company": "Cloudflare",
-      "title": "Systems Reliability Engineer (SRE), Edge",
-      "location": "Hybrid",
-      "domains": "NLP",
-      "levels": "Master's",
-      "source": "Greenhouse",
-      "url": "https://boards.greenhouse.io/cloudflare/jobs/8494821?gh_jid=8494821",
-      "updated_at": "2026-12-21",
-      "description_snippet": "About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leve",
-      "role_tags": "Engineering",
-      "degrees": "",
-      "updated_at_iso": "2026-12-21T13:27:11-05:00"
     },
     {
       "company": "Cloudflare",
@@ -26022,11 +25994,11 @@
       "levels": "Master's",
       "source": "Greenhouse",
       "url": "https://boards.greenhouse.io/robinhood/jobs/8521254?t=gh_src=&gh_jid=8521254",
-      "updated_at": "2026-12-29",
+      "updated_at": "2026-12-31",
       "description_snippet": "Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. About the team + role We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards. The Technology Experience team provides Robinhood employees with secure, simple, and reliable technology support across offices and distributed teams. The team reduces technical friction through responsive support, clear processes, and reliable onsite experiences. The team partners closely with Workplace, Customer Experience, Enterprise Platforms, Enterprise Applications, Enterprise Securit",
       "role_tags": "Engineering",
       "degrees": "",
-      "updated_at_iso": "2026-12-29T13:17:48-05:00"
+      "updated_at_iso": "2026-12-31T03:04:50-05:00"
     },
     {
       "company": "Robinhood",
@@ -26059,20 +26031,6 @@
     {
       "company": "Samsara",
       "title": "Applied Scientist, Safety AI",
-      "location": "Remote - Calgary; Remote - Canada; Remote - Montreal; Remote - Toronto",
-      "domains": "AIML, ML, CV",
-      "levels": "Master's",
-      "source": "Greenhouse",
-      "url": "https://www.samsara.com/company/careers/roles/8478587?gh_jid=8478587",
-      "updated_at": "2026-12-29",
-      "description_snippet": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping improve the safety, efficiency and sustainability of the physical operations that power our global economy. Representing more than 40% of global GDP, these industries are the infrastructure of our planet, including agriculture, construction, field services, transportation, and manufacturing — and we are excited to help digitally transform their operations at scale. Working at Samsara means you’ll help define the future of physical operations and be on a team that’s shaping an exciting array of product solutions, including Video-Based Safety, Vehicle Telematics, Apps and Driver Workflows, and Equipment Monitoring. As part of a recently public company, you’ll have the autonomy and support to make an impact as we build for the long term. About the role A fleet team doesn’t need another video clip to review. It needs to know what happened and whether to act. Samsara’s Safety AI team builds computer",
-      "role_tags": "Research",
-      "degrees": "",
-      "updated_at_iso": "2026-12-29T10:01:54-05:00"
-    },
-    {
-      "company": "Samsara",
-      "title": "Applied Scientist, Safety AI",
       "location": "Remote - DC; Remote - NYC; Remote - SF Bay Area; Remote - US",
       "domains": "AIML, ML, CV",
       "levels": "Master's",
@@ -26086,15 +26044,15 @@
     },
     {
       "company": "Samsara",
-      "title": "Data Engineer",
-      "location": "Remote - US",
-      "domains": "ML",
-      "levels": "Unspecified (Non-Senior)",
+      "title": "Applied Scientist, Safety AI",
+      "location": "Remote - Calgary; Remote - Canada; Remote - Montreal; Remote - Toronto",
+      "domains": "AIML, ML, CV",
+      "levels": "Master's",
       "source": "Greenhouse",
-      "url": "https://www.samsara.com/company/careers/roles/7922530?gh_jid=7922530",
+      "url": "https://www.samsara.com/company/careers/roles/8478587?gh_jid=8478587",
       "updated_at": "2026-12-29",
-      "description_snippet": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping improve the safety, efficiency and sustainability of the physical operations that power our global economy. Representing more than 40% of global GDP, these industries are the infrastructure of our planet, including agriculture, construction, field services, transportation, and manufacturing — and we are excited to help digitally transform their operations at scale. Working at Samsara means you’ll help define the future of physical operations and be on a team that’s shaping an exciting array of product solutions, including Video-Based Safety, Vehicle Telematics, Apps and Driver Workflows, and Equipment Monitoring. As part of a recently public company, you’ll have the autonomy and support to make an impact as we build for the long term. About the role: Samsara is seeking a Data Engineer to join our Data team, comprising both Data Scientists, Data Analysts, and Data Engineers.&nbsp; Our team is at",
-      "role_tags": "Research, Engineering",
+      "description_snippet": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping improve the safety, efficiency and sustainability of the physical operations that power our global economy. Representing more than 40% of global GDP, these industries are the infrastructure of our planet, including agriculture, construction, field services, transportation, and manufacturing — and we are excited to help digitally transform their operations at scale. Working at Samsara means you’ll help define the future of physical operations and be on a team that’s shaping an exciting array of product solutions, including Video-Based Safety, Vehicle Telematics, Apps and Driver Workflows, and Equipment Monitoring. As part of a recently public company, you’ll have the autonomy and support to make an impact as we build for the long term. About the role A fleet team doesn’t need another video clip to review. It needs to know what happened and whether to act. Samsara’s Safety AI team builds computer",
+      "role_tags": "Research",
       "degrees": "",
       "updated_at_iso": "2026-12-29T10:01:54-05:00"
     },
@@ -26106,6 +26064,20 @@
       "levels": "Unspecified (Non-Senior)",
       "source": "Greenhouse",
       "url": "https://www.samsara.com/company/careers/roles/7992889?gh_jid=7992889",
+      "updated_at": "2026-12-29",
+      "description_snippet": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping improve the safety, efficiency and sustainability of the physical operations that power our global economy. Representing more than 40% of global GDP, these industries are the infrastructure of our planet, including agriculture, construction, field services, transportation, and manufacturing — and we are excited to help digitally transform their operations at scale. Working at Samsara means you’ll help define the future of physical operations and be on a team that’s shaping an exciting array of product solutions, including Video-Based Safety, Vehicle Telematics, Apps and Driver Workflows, and Equipment Monitoring. As part of a recently public company, you’ll have the autonomy and support to make an impact as we build for the long term. About the role: Samsara is seeking a Data Engineer to join our Data team, comprising both Data Scientists, Data Analysts, and Data Engineers.&nbsp; Our team is at",
+      "role_tags": "Research, Engineering",
+      "degrees": "",
+      "updated_at_iso": "2026-12-29T10:01:54-05:00"
+    },
+    {
+      "company": "Samsara",
+      "title": "Data Engineer",
+      "location": "Remote - US",
+      "domains": "ML",
+      "levels": "Unspecified (Non-Senior)",
+      "source": "Greenhouse",
+      "url": "https://www.samsara.com/company/careers/roles/7922530?gh_jid=7922530",
       "updated_at": "2026-12-29",
       "description_snippet": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping improve the safety, efficiency and sustainability of the physical operations that power our global economy. Representing more than 40% of global GDP, these industries are the infrastructure of our planet, including agriculture, construction, field services, transportation, and manufacturing — and we are excited to help digitally transform their operations at scale. Working at Samsara means you’ll help define the future of physical operations and be on a team that’s shaping an exciting array of product solutions, including Video-Based Safety, Vehicle Telematics, Apps and Driver Workflows, and Equipment Monitoring. As part of a recently public company, you’ll have the autonomy and support to make an impact as we build for the long term. About the role: Samsara is seeking a Data Engineer to join our Data team, comprising both Data Scientists, Data Analysts, and Data Engineers.&nbsp; Our team is at",
       "role_tags": "Research, Engineering",
