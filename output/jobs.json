@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-02T04:22:18.375361+00:00",
-  "total_jobs": 2539,
+  "generated_at": "2027-01-02T12:52:41.510384+00:00",
+  "total_jobs": 2540,
   "direct_faang_links": [
     {
       "company": "Google",
@@ -561,6 +561,20 @@
       "role_tags": "Research",
       "degrees": "Master's",
       "updated_at_iso": "December 18, 2026"
+    },
+    {
+      "company": "Amazon",
+      "title": "Applied Scientist, Center for Quantum Computing",
+      "location": "Pasadena, California, USA",
+      "domains": "AIML",
+      "levels": "Unspecified (Non-Senior)",
+      "source": "Amazon Jobs",
+      "url": "https://www.amazon.jobs/en/jobs/10632475/applied-scientist-center-for-quantum-computing",
+      "updated_at": "December 1",
+      "description_snippet": "- PhD in mechanical engineering, electrical engineering, material science, physics or equivalent - Expertise in thin-film deposition and process integration - Expertise in thin-film characterization - Experience working on multi-team, cross-disciplinary projects - Proficient in a scientific programming environment - Familiarity with superconducting materials and their integration into device fabrication flows - Experience developing novel materials or deposition processes for advanced device architectures - Experience with 3D integration - Track record of translating materials or process integration advances into improved device performance Amazon is an equal opportunity employer and does not discriminate on the basis of protected veteran status, disability, or other legally protected status. Los Angeles County applicants: Job duties for this position include: work safely and cooperatively with other employees, supervisors, and staff; adhere to standards of excellence despite stressful conditions; communicate effectively and respectfully with employees, supervisors, and staff to ensure exceptional customer service; and follow all federal, state, and local laws and Company policies.",
+      "role_tags": "Research",
+      "degrees": "",
+      "updated_at_iso": "December 17, 2026"
     },
     {
       "company": "Amazon",
